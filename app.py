@@ -2,6 +2,7 @@ from flask import Flask, render_template, request, jsonify, redirect, session, a
 from datetime import datetime, timedelta, timezone
 import re
 import hmac
+import secrets
 import urllib.parse
 import psycopg2
 from urllib.parse import urlparse
@@ -320,12 +321,116 @@ SAVE_FAILED = (
 )
 
 
+def check_booking(data):
+    """Checks a booking form, for the public page and the admin page alike.
+    Returns (booking, None, None) when it can be saved, or
+    (form values to show again, error message, status code)."""
+
+    name = data.get('name', '').strip()[:100]
+    phone_raw = data.get('phone', '').strip()
+    date = data.get('date', '').strip()
+    time = data.get('time', '').strip()
+    message = data.get('message', '').strip()[:1000]
+
+    form = {"name": name, "phone": phone_raw, "date": date, "message": message}
+
+    if not name:
+        return form, "Please enter a name.", 400
+
+    phone = clean_phone(phone_raw)
+
+    if not phone:
+        return form, "Please enter a valid mobile number.", 400
+
+    try:
+        day = datetime.strptime(date, "%Y-%m-%d").date()
+    except ValueError:
+        return form, "Please select a date.", 400
+
+    if day < now_ist().date():
+        return form, "That date has passed. Please pick another date.", 400
+
+    if day.weekday() == 6:
+        return form, "The clinic is closed on Sundays. Please pick another date.", 400
+
+    if not time:
+        return form, "Please select a time slot.", 400
+
+    try:
+        free = available_slots(date)
+    except SheetUnavailable:
+        return form, SAVE_FAILED, 503
+
+    # Also catches a made-up time, a past time today, and a slot someone
+    # else booked while this form was open.
+    if time not in free:
+        return form, "That time is no longer available. Please pick another time.", 409
+
+    return {
+        "name": name,
+        "phone": phone,
+        "date": date,
+        "time": time,
+        "message": message,
+        "form": form
+    }, None, None
+
+
+def nice_date(date):
+    try:
+        return datetime.strptime(date, "%Y-%m-%d").strftime("%A, %d %B %Y")
+    except ValueError:
+        return date
+
+
+def nice_time(time):
+    try:
+        return datetime.strptime(time, "%H:%M").strftime("%I:%M %p").lstrip("0")
+    except ValueError:
+        return time
+
+
+def confirmation_whatsapp_url(name, phone, date, time):
+    """A WhatsApp link that opens a confirmation to the patient, ready for
+    the clinic to send from its own WhatsApp."""
+
+    message = (
+        f"Dear {name},\n\n"
+        "Your appointment at Homeolinks Homeopathic Clinic is confirmed.\n\n"
+        f"Date: {nice_date(date)}\n"
+        f"Time: {nice_time(time)}\n\n"
+        "Address: FF-9, Amar Complex, Sama Road, near Navrachana School Circle, Vadodara 390008\n\n"
+        "If you need to change the time, please call or WhatsApp 93135 75730.\n\n"
+        "Homeolinks Clinic"
+    )
+
+    return f"https://wa.me/{whatsapp_number(phone)}?text={urllib.parse.quote(message)}"
+
+
+def csrf_token():
+    # A random value kept in the admin's session and put in the admin
+    # form, so another website can't make the admin's browser book.
+    if 'csrf' not in session:
+        session['csrf'] = secrets.token_urlsafe(32)
+    return session['csrf']
+
+
 def booking_form(error=None, form=None, status=200):
     return render_template(
         'book.html',
         error=error,
         form=form or {},
         min_date=now_ist().strftime("%Y-%m-%d")
+    ), status
+
+
+def admin_booking_form(error=None, form=None, status=200):
+    return render_template(
+        'admin_book.html',
+        error=error,
+        form=form or {},
+        min_date=now_ist().strftime("%Y-%m-%d"),
+        csrf=csrf_token()
     ), status
 
 
@@ -336,48 +441,17 @@ def book():
     if request.method != 'POST':
         return booking_form()
 
-    name = request.form.get('name', '').strip()[:100]
-    phone_raw = request.form.get('phone', '').strip()
-    date = request.form.get('date', '').strip()
-    time = request.form.get('time', '').strip()
-    message = request.form.get('message', '').strip()[:1000]
+    booking, error, status = check_booking(request.form)
 
-    form = {"name": name, "phone": phone_raw, "date": date, "message": message}
+    if error:
+        return booking_form(error, booking, status)
 
-    if not name:
-        return booking_form("Please enter your name.", form, 400)
-
-    phone = clean_phone(phone_raw)
-
-    if not phone:
-        return booking_form("Please enter a valid mobile number.", form, 400)
-
-    try:
-        day = datetime.strptime(date, "%Y-%m-%d").date()
-    except ValueError:
-        return booking_form("Please select a date.", form, 400)
-
-    if day < now_ist().date():
-        return booking_form("That date has passed. Please pick another date.", form, 400)
-
-    if day.weekday() == 6:
-        return booking_form("The clinic is closed on Sundays. Please pick another date.", form, 400)
-
-    if not time:
-        return booking_form("Please select a time slot.", form, 400)
-
-    try:
-        free = available_slots(date)
-    except SheetUnavailable:
-        return booking_form(SAVE_FAILED, form, 503)
-
-    # Also catches a made-up time, a past time today, and a slot someone
-    # else booked while this form was open.
-    if time not in free:
-        return booking_form(
-            "That time is no longer available. Please pick another time.",
-            form, 409
-        )
+    name = booking["name"]
+    phone = booking["phone"]
+    date = booking["date"]
+    time = booking["time"]
+    message = booking["message"]
+    form = booking["form"]
 
     # SAVE TO GOOGLE SHEETS
     try:
@@ -505,7 +579,10 @@ def admin():
                 "time": row[1],
                 "name": row[2],
                 "phone": row[3],
-                "message": row[4]
+                "message": row[4],
+                "confirm_url": confirmation_whatsapp_url(
+                    row[2], row[3], row[0], row[1]
+                )
             })
 
     # Sort appointments by date and time
@@ -516,6 +593,84 @@ def admin():
     return render_template(
         'admin.html',
         appointments=appointments
+    )
+
+# ---------------- ADMIN: BOOK A PHONE APPOINTMENT ----------------
+@app.route('/admin/book', methods=['GET', 'POST'])
+def admin_book():
+
+    if not session.get('admin_logged_in'):
+        return redirect('/admin-login')
+
+    if request.method != 'POST':
+        return admin_booking_form()
+
+    sent_token = request.form.get('csrf', '')
+
+    if not sent_token or not hmac.compare_digest(sent_token, session.get('csrf', '')):
+        return admin_booking_form(
+            "This form had expired. Please fill it in again.",
+            None, 400
+        )
+
+    booking, error, status = check_booking(request.form)
+
+    if error:
+        return admin_booking_form(error, booking, status)
+
+    # The message column shows the booking came by phone.
+    note = "Booked by phone"
+    if booking["message"]:
+        note += ": " + booking["message"]
+
+    try:
+        sheet.append_row([
+            booking["date"],
+            booking["time"],
+            booking["name"],
+            booking["phone"],
+            note
+        ])
+    except Exception as e:
+        print(f"Saving admin booking failed: {e}")
+        return admin_booking_form(
+            "The booking couldn't be saved to the Google Sheet. Please try again.",
+            booking["form"], 503
+        )
+
+    notify_telegram(
+        booking["name"], booking["phone"],
+        booking["date"], booking["time"], note
+    )
+
+    session['admin_last_booking'] = {
+        "name": booking["name"],
+        "phone": booking["phone"],
+        "date": booking["date"],
+        "time": booking["time"]
+    }
+
+    return redirect('/admin/booked')
+
+
+@app.route('/admin/booked')
+def admin_booked():
+
+    if not session.get('admin_logged_in'):
+        return redirect('/admin-login')
+
+    booking = session.get('admin_last_booking')
+
+    if not booking:
+        return redirect('/admin')
+
+    return render_template(
+        'admin_booked.html',
+        name=booking["name"],
+        phone=booking["phone"],
+        date=nice_date(booking["date"]),
+        time=nice_time(booking["time"]),
+        whatsapp_url=confirmation_whatsapp_url(**booking)
     )
 
 # ---------------- DELETE APPOINTMENT ----------------
