@@ -1,0 +1,177 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<style>
+
+.admin-book{
+    max-width:600px;
+    margin:40px auto;
+    background:white;
+    padding:30px;
+    border-radius:12px;
+    box-shadow:0 4px 15px rgba(0,0,0,0.1);
+}
+
+.admin-book h2{
+    color:#1b5e20;
+    margin-top:0;
+}
+
+.admin-book .hint{
+    color:#555;
+    margin-bottom:25px;
+}
+
+.form-group{
+    margin-bottom:20px;
+}
+
+label{
+    display:block;
+    margin-bottom:8px;
+    font-weight:600;
+    color:#333;
+}
+
+input,
+textarea{
+    width:100%;
+    padding:12px;
+    border:1px solid #ccc;
+    border-radius:6px;
+    font-size:15px;
+    box-sizing:border-box;
+}
+
+.slots{
+    display:flex;
+    flex-wrap:wrap;
+    gap:10px;
+    margin-top:10px;
+}
+
+.slot{
+    padding:10px 16px;
+    border:1px solid #2e7d32;
+    border-radius:50px;
+    cursor:pointer;
+    color:#1b5e20;
+    background:white;
+}
+
+.slot:hover,
+.selected{
+    background:#2e7d32;
+    color:white;
+}
+
+.slot-msg{
+    display:none;
+    margin-top:10px;
+    color:#b71c1c;
+}
+
+.form-error{
+    background:#fdecea;
+    color:#b71c1c;
+    border:1px solid #f5c2c0;
+    padding:12px 16px;
+    border-radius:8px;
+    margin-bottom:20px;
+}
+
+button{
+    width:100%;
+    background:#2e7d32;
+    color:white;
+    padding:14px;
+    border:none;
+    border-radius:6px;
+    font-size:16px;
+    font-weight:bold;
+    cursor:pointer;
+}
+
+button:disabled{
+    opacity:0.7;
+    cursor:default;
+}
+
+.back{
+    display:inline-block;
+    margin-top:20px;
+    color:#2e7d32;
+}
+
+</style>
+
+<div class="admin-book">
+
+    <h2>Book a Phone Appointment</h2>
+
+    <p class="hint">
+        For a patient who calls the clinic. The same times are offered as on the website, so a slot can't be booked twice.
+    </p>
+
+    {% if error %}
+    <div class="form-error" role="alert">{{ error }}</div>
+    {% endif %}
+
+    <form method="POST" action="/admin/book" id="booking-form">
+
+        <input type="hidden" name="csrf" value="{{ csrf }}">
+
+        <div class="form-group">
+            <label for="name">Patient's name</label>
+            <input type="text" id="name" name="name" maxlength="100" value="{{ form.name or '' }}" required>
+        </div>
+
+        <div class="form-group">
+            <label for="phone">Patient's mobile number</label>
+            <input
+                type="tel"
+                id="phone"
+                name="phone"
+                inputmode="tel"
+                placeholder="10-digit mobile number"
+                value="{{ form.phone or '' }}"
+                required
+            >
+        </div>
+
+        <div class="form-group">
+            <label for="date">Date</label>
+            <input
+                type="date"
+                name="date"
+                id="date"
+                min="{{ min_date }}"
+                value="{{ form.date or '' }}"
+                required
+            >
+        </div>
+
+        <div class="form-group">
+            <label>Time</label>
+            <div class="slots" id="slots"></div>
+            <div class="slot-msg" id="slot-msg" role="status"></div>
+            <input type="hidden" name="time" id="time">
+        </div>
+
+        <div class="form-group">
+            <label for="message">Note (optional)</label>
+            <textarea id="message" name="message" rows="3" maxlength="1000">{{ form.message or '' }}</textarea>
+        </div>
+
+        <button type="submit" id="book-btn">Book Appointment</button>
+
+    </form>
+
+    <a href="/admin" class="back">Back to appointments</a>
+
+</div>
+
+{% include "_slot_script.html" %}
+
+{% endblock %}

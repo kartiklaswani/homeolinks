@@ -1,0 +1,162 @@
+{# Time slot picker shared by the public booking form and the admin's phone booking form. #}
+<script>
+
+(function(){
+
+    let form = document.getElementById("booking-form");
+    let dateInput = document.getElementById("date");
+    let timeInput = document.getElementById("time");
+    let slotsDiv = document.getElementById("slots");
+    let slotMsg = document.getElementById("slot-msg");
+    let submitBtn = document.getElementById("book-btn");
+    let buttonLabel = submitBtn.textContent.trim();
+
+    // Each date change gets a number, so a slow answer for an earlier
+    // date can't replace the times for the date now chosen.
+    let request = 0;
+
+    function showSlotMsg(text){
+        slotMsg.innerText = text;
+        slotMsg.style.display = text ? "block" : "none";
+    }
+
+    function isSunday(value){
+        let parts = value.split("-").map(Number);
+        // Read the date as a calendar day, not a time, so the day of the
+        // week is right in every time zone.
+        return new Date(Date.UTC(parts[0], parts[1] - 1, parts[2])).getUTCDay() === 0;
+    }
+
+    function selectSlot(div, slot){
+        document.querySelectorAll(".slot").forEach(s => {
+            s.classList.remove("selected");
+            s.setAttribute("aria-pressed", "false");
+        });
+        div.classList.add("selected");
+        div.setAttribute("aria-pressed", "true");
+        timeInput.value = slot;
+        showSlotMsg("");
+    }
+
+    function loadSlots(){
+
+        let date = dateInput.value;
+        let thisRequest = ++request;
+
+        // A time picked for another date must not carry over.
+        timeInput.value = "";
+        slotsDiv.innerHTML = "";
+        showSlotMsg("");
+
+        if(!date){
+            return;
+        }
+
+        if(date < dateInput.min){
+            showSlotMsg("That date has passed. Please pick another date.");
+            return;
+        }
+
+        if(isSunday(date)){
+            showSlotMsg("The clinic is closed on Sundays. Please pick another date.");
+            return;
+        }
+
+        showSlotMsg("Loading times...");
+
+        fetch("/get_slots", {
+            method: "POST",
+            headers: {"Content-Type": "application/json"},
+            body: JSON.stringify({date: date})
+        })
+
+        .then(res => {
+            if(!res.ok){
+                throw new Error("unavailable");
+            }
+            return res.json();
+        })
+
+        .then(data => {
+
+            if(thisRequest !== request){
+                return;
+            }
+
+            showSlotMsg("");
+
+            if(data.length === 0){
+                showSlotMsg("No times are left on this day. Please pick another date.");
+                return;
+            }
+
+            data.forEach(slot => {
+
+                let div = document.createElement("div");
+
+                div.className = "slot";
+                div.innerText = slot;
+                div.setAttribute("role", "button");
+                div.setAttribute("tabindex", "0");
+                div.setAttribute("aria-pressed", "false");
+
+                div.onclick = function(){
+                    selectSlot(div, slot);
+                };
+
+                div.onkeydown = function(e){
+                    if(e.key === "Enter" || e.key === " "){
+                        e.preventDefault();
+                        selectSlot(div, slot);
+                    }
+                };
+
+                slotsDiv.appendChild(div);
+
+            });
+
+        })
+
+        .catch(() => {
+            if(thisRequest === request){
+                showSlotMsg("We couldn't load the times. Please try again, or call or WhatsApp the clinic on 93135 75730.");
+            }
+        });
+
+    }
+
+    dateInput.addEventListener("change", loadSlots);
+
+    form.addEventListener("submit", function(e){
+
+        if(!timeInput.value){
+            e.preventDefault();
+            if(dateInput.value && !slotMsg.innerText){
+                showSlotMsg("Please select a time slot.");
+            }
+            slotsDiv.parentElement.scrollIntoView({behavior: "smooth", block: "center"});
+            return;
+        }
+
+        // Stops a double tap from sending the booking twice.
+        submitBtn.disabled = true;
+        submitBtn.innerText = "Booking...";
+
+    });
+
+    // Going back to this page from the confirmation can restore it with
+    // the button still disabled, so turn it back on.
+    window.addEventListener("pageshow", function(){
+        submitBtn.disabled = false;
+        submitBtn.innerText = buttonLabel;
+    });
+
+    // After an error the form comes back with the date filled in, so
+    // show that date's times again.
+    if(dateInput.value){
+        loadSlots();
+    }
+
+})();
+
+</script>
