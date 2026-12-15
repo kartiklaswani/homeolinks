@@ -1,6 +1,7 @@
 from flask import Flask, render_template, request, jsonify, redirect, session, abort
 from datetime import datetime, timedelta, timezone
 import re
+import hmac
 import urllib.parse
 import psycopg2
 from urllib.parse import urlparse
@@ -39,7 +40,14 @@ TELEGRAM_BOT_TOKEN = "8931605522:AAGamxwdmBX9g8_XPSYXTOcFXVoHcHx8no4"
 TELEGRAM_CHAT_ID = "8942704437"
 
 app = Flask(__name__)
-app.secret_key = "homeolinks_secret_key"
+# Set SECRET_KEY in Render's Environment settings. Without it, a random key
+# is made at each start, which only means the admin is logged out after a
+# restart.
+app.secret_key = os.environ.get("SECRET_KEY") or os.urandom(32)
+
+# The admin login is set in Render's Environment settings, not in the code.
+ADMIN_USERNAME = os.environ.get("ADMIN_USERNAME", "")
+ADMIN_PASSWORD = os.environ.get("ADMIN_PASSWORD", "")
 
 # ---------------- DATABASE CONNECTION ----------------
 DATABASE_URL = os.environ.get("DATABASE_URL")
@@ -442,19 +450,25 @@ def admin_login():
 
     if request.method == 'POST':
 
-        username = request.form['username']
-        password = request.form['password']
+        if not ADMIN_USERNAME or not ADMIN_PASSWORD:
+            return render_template(
+                'login.html',
+                error="Admin login isn't set up yet. Add ADMIN_USERNAME and ADMIN_PASSWORD in Render's Environment settings."
+            ), 503
 
-        if username == "admin" and password == "homeolinks123":
+        username = request.form.get('username', '')
+        password = request.form.get('password', '')
+
+        if (hmac.compare_digest(username.encode(), ADMIN_USERNAME.encode()) and
+                hmac.compare_digest(password.encode(), ADMIN_PASSWORD.encode())):
 
             session['admin_logged_in'] = True
             return redirect('/admin')
 
-        return """
-        <h2 style='color:red; text-align:center; margin-top:50px;'>
-        Invalid username or password
-        </h2>
-        """
+        return render_template(
+            'login.html',
+            error="Invalid username or password"
+        ), 401
 
     return render_template('login.html')
 
@@ -466,7 +480,17 @@ def admin():
     if not session.get('admin_logged_in'):
         return redirect('/admin-login')
 
-    records = sheet.get_all_values()
+    # If Google Sheets isn't connected, say so instead of crashing.
+    try:
+        if isinstance(sheet, str) or sheet is None:
+            raise SheetUnavailable()
+        records = sheet.get_all_values()
+    except Exception:
+        return render_template(
+            'admin.html',
+            appointments=[],
+            error="Google Sheets isn't connected, so bookings can't be shown. Check GOOGLE_CREDENTIALS in Render's Environment settings."
+        )
 
     appointments = []
 

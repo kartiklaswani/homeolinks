@@ -42,6 +42,10 @@
 
     <h2 style="text-align:center;">Admin Login</h2>
 
+    {% if error %}
+    <p style="color:#b71c1c;text-align:center;">{{ error }}</p>
+    {% endif %}
+
     <form method="POST">
 
         <input
