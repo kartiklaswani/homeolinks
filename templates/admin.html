@@ -53,6 +53,10 @@ th{
         Logout
     </a>
 
+    {% if error %}
+    <p style="color:#b71c1c;">{{ error }}</p>
+    {% endif %}
+
     <table>
 
         <tr>
