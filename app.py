@@ -390,6 +390,10 @@ def nice_time(time):
         return time
 
 
+# The clinic's place on Google Maps, from its Google Business Profile.
+CLINIC_MAPS_URL = "https://maps.google.com/?cid=3642976347106602163"
+
+
 def confirmation_whatsapp_url(name, phone, date, time):
     """A WhatsApp link that opens a confirmation to the patient, ready for
     the clinic to send from its own WhatsApp."""
@@ -399,7 +403,7 @@ def confirmation_whatsapp_url(name, phone, date, time):
         "Your appointment at Homeolinks Homeopathic Clinic is confirmed.\n\n"
         f"Date: {nice_date(date)}\n"
         f"Time: {nice_time(time)}\n\n"
-        "Address: FF-9, Amar Complex, Sama Road, near Navrachana School Circle, Vadodara 390008\n\n"
+        f"Clinic location on Google Maps: {CLINIC_MAPS_URL}\n\n"
         "If you need to change the time, please call or WhatsApp 93135 75730.\n\n"
         "Homeolinks Clinic"
     )
