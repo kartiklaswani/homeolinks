@@ -68,15 +68,15 @@ th{
 
         <tr>
 
-            <td>{{ a[0] }}</td>
-            <td>{{ a[1] }}</td>
-            <td>{{ a[2] }}</td>
-            <td>{{ a[3] }}</td>
-            <td>{{ a[4] }}</td>
+            <td>{{ a.date }}</td>
+            <td>{{ a.time }}</td>
+            <td>{{ a.name }}</td>
+            <td>{{ a.phone }}</td>
+            <td>{{ a.message }}</td>
 
             <td>
                 <a
-                    href="/delete_appointment/{{ loop.index0 }}"
+                    href="/delete_appointment/{{ a.row_number }}?date={{ a.date | urlencode }}&time={{ a.time | urlencode }}"
                     class="delete-btn"
                     onclick="return confirm('Delete this appointment?')"
                 >

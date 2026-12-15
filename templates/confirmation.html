@@ -45,12 +45,14 @@
 
         <p>Please click below to notify clinic on WhatsApp.</p>
 
-        <button 
+        <a
             class="btn"
-            onclick="window.open('https://wa.me/919313575730?text=Hello Doctor, I have booked an appointment through Homeolinks.%0A%0AName: {{ name }}%0APhone: {{ phone }}%0ADate: {{ date }}%0ATime: {{ time }}', '_blank')"
+            href="{{ whatsapp_url }}"
+            target="_blank"
+            rel="noopener"
         >
             Notify Clinic on WhatsApp
-        </button>
+        </a>
 
         <br><br>
 
