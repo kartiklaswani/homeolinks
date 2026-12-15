@@ -1,5 +1,7 @@
-from flask import Flask, render_template, request, jsonify, redirect, session
-from datetime import datetime
+from flask import Flask, render_template, request, jsonify, redirect, session, abort
+from datetime import datetime, timedelta, timezone
+import re
+import urllib.parse
 import psycopg2
 from urllib.parse import urlparse
 import os
@@ -113,6 +115,10 @@ except:
 @app.route('/test-sheet')
 def test_sheet():
 
+    # This page shows setup errors, so only the logged-in admin may see it.
+    if not session.get('admin_logged_in'):
+        return redirect('/admin-login')
+
     if isinstance(sheet, str):
         return f"Google Sheets startup error: {sheet}"
 
@@ -153,93 +159,36 @@ def testimonials():
     return redirect('/', code=301)
 
 
+# Only these pages can be opened under /blog/. Without this list, any
+# template (admin, login, confirmation) could be opened as a "blog post",
+# and a wrong address crashed with a server error instead of a 404.
+BLOG_PAGES = {
+    "acidity-blog", "acne-blog", "allergy-blog", "anxiety-blog",
+    "arthritis-blog", "asthma-blog", "children-blog", "eczema-blog",
+    "hairfall-blog", "pcos-blog", "periods-blog", "thyroid-blog",
+    "acne", "pcos", "thyroid",
+}
+
+
 @app.route('/blog/<post>')
 def blog(post):
+    if post not in BLOG_PAGES:
+        abort(404)
     return render_template(post + ".html")
 
 
-# ---------------- BOOK APPOINTMENT ----------------
-@app.route('/book', methods=['GET', 'POST'])
-def book():
+# ---------------- BOOKING HELPERS ----------------
 
-    if request.method == 'POST':
-
-        name = request.form['name']
-        phone = request.form['phone']
-        date = request.form['date']
-        time = request.form['time']
-        message = request.form['message']
-
-        telegram_message = f"""
-        📢 New Appointment Booking
-
-        👤 Name: {name}
-
-        📞 Phone: {phone}
-
-        📅 Date: {date}
-
-        ⏰ Time: {time}
-
-        📝 Message: {message}
-
-        — Homeolinks Website
-        """
-
-        telegram_url = f"https://api.telegram.org/bot{TELEGRAM_BOT_TOKEN}/sendMessage"
-
-        requests.post(
-            telegram_url,
-            data={
-                "chat_id": TELEGRAM_CHAT_ID,
-                "text": telegram_message
-            }
-        )
-
-        today = datetime.now().strftime("%Y-%m-%d")
-        now = datetime.now().strftime("%H:%M")
-
-        # prevent past booking
-        if date < today:
-            return "Cannot book past date"
-        
-        # Block Sundays
-        selected_day = datetime.strptime(date, "%Y-%m-%d").weekday()
-
-        # Sunday = 6
-        if selected_day == 6:
-            return "Clinic remains closed on Sundays"
-
-        if date == today and time <= now:
-            return "Cannot book past time"
-
-        # SAVE TO GOOGLE SHEETS
-
-        sheet.append_row([
-            date,
-            time,
-            name,
-            phone,
-            message
-        ])    
-
-        return render_template(
-            "confirmation.html",
-            name=name,
-            phone=phone,
-            date=date,
-            time=time
-        )
-
-    return render_template('book.html')
+# The clinic is in India, but the server runs on UTC. Without this, "today"
+# and "now" were 5.5 hours behind, so past evening slots stayed bookable.
+IST = timezone(timedelta(hours=5, minutes=30))
 
 
-# ---------------- TIME SLOTS ----------------
-@app.route('/get_slots', methods=['POST'])
-def get_slots():
+def now_ist():
+    return datetime.now(IST)
 
-    data = request.get_json()
-    date = data['date']
+
+def all_slots():
 
     slots = []
 
@@ -258,25 +207,234 @@ def get_slots():
     # Last slot
     slots.append("20:00")
 
-    # READ BOOKINGS FROM GOOGLE SHEETS
+    return slots
 
-    records = sheet.get_all_values()
 
-    booked = []
+class SheetUnavailable(Exception):
+    pass
+
+
+def available_slots(date):
+    """Free slots for a YYYY-MM-DD date: none for past days, Sundays or bad
+    dates, no past times today, and no times already in the sheet."""
+
+    try:
+        day = datetime.strptime(date or "", "%Y-%m-%d").date()
+    except ValueError:
+        return []
+
+    now = now_ist()
+
+    if day < now.date() or day.weekday() == 6:  # Sunday = 6
+        return []
+
+    slots = all_slots()
+
+    if day == now.date():
+        current_time = now.strftime("%H:%M")
+        slots = [s for s in slots if s > current_time]
+
+    if isinstance(sheet, str) or sheet is None:
+        raise SheetUnavailable()
+
+    try:
+        records = sheet.get_all_values()
+    except Exception:
+        raise SheetUnavailable()
+
+    booked = set()
 
     for row in records[1:]:  # skip header row
+        if len(row) >= 2 and row[0] == date:
+            booked.add(row[1])
 
-        if len(row) >= 2:
+    return [s for s in slots if s not in booked]
 
-            booked_date = row[0]
-            booked_time = row[1]
 
-            if booked_date == date:
-                booked.append(booked_time)
+def clean_phone(raw):
+    """Returns a 10-digit Indian mobile number, or +digits for a number
+    from another country, or None if it doesn't look like a phone number."""
 
-    available = [s for s in slots if s not in booked]
+    raw = (raw or "").strip()
+    digits = re.sub(r"\D", "", raw)
 
-    return jsonify(available)
+    if len(digits) == 12 and digits.startswith("91"):
+        digits = digits[2:]
+    elif len(digits) == 11 and digits.startswith("0"):
+        digits = digits[1:]
+
+    if len(digits) == 10:
+        return digits
+
+    if raw.startswith("+") and 8 <= len(digits) <= 15:
+        return "+" + digits
+
+    return None
+
+
+def whatsapp_number(phone):
+    digits = re.sub(r"\D", "", phone or "")
+    return "91" + digits if len(digits) == 10 else digits
+
+
+def notify_telegram(name, phone, date, time, message):
+
+    telegram_message = (
+        "📢 New Appointment Booking\n\n"
+        f"👤 Name: {name}\n\n"
+        f"📞 Phone: {phone}\n\n"
+        f"📅 Date: {date}\n\n"
+        f"⏰ Time: {time}\n\n"
+        f"📝 Message: {message}\n\n"
+        "— Homeolinks Website"
+    )
+
+    telegram_url = f"https://api.telegram.org/bot{TELEGRAM_BOT_TOKEN}/sendMessage"
+
+    # A slow or failed Telegram call must not lose a booking that is
+    # already saved, so it gets a timeout and its errors are only logged.
+    try:
+        requests.post(
+            telegram_url,
+            data={
+                "chat_id": TELEGRAM_CHAT_ID,
+                "text": telegram_message
+            },
+            timeout=10
+        )
+    except Exception as e:
+        print(f"Telegram notification failed: {e}")
+
+
+SAVE_FAILED = (
+    "We couldn't save your booking just now. "
+    "Please call or WhatsApp the clinic on 93135 75730."
+)
+
+
+def booking_form(error=None, form=None, status=200):
+    return render_template(
+        'book.html',
+        error=error,
+        form=form or {},
+        min_date=now_ist().strftime("%Y-%m-%d")
+    ), status
+
+
+# ---------------- BOOK APPOINTMENT ----------------
+@app.route('/book', methods=['GET', 'POST'])
+def book():
+
+    if request.method != 'POST':
+        return booking_form()
+
+    name = request.form.get('name', '').strip()[:100]
+    phone_raw = request.form.get('phone', '').strip()
+    date = request.form.get('date', '').strip()
+    time = request.form.get('time', '').strip()
+    message = request.form.get('message', '').strip()[:1000]
+
+    form = {"name": name, "phone": phone_raw, "date": date, "message": message}
+
+    if not name:
+        return booking_form("Please enter your name.", form, 400)
+
+    phone = clean_phone(phone_raw)
+
+    if not phone:
+        return booking_form("Please enter a valid mobile number.", form, 400)
+
+    try:
+        day = datetime.strptime(date, "%Y-%m-%d").date()
+    except ValueError:
+        return booking_form("Please select a date.", form, 400)
+
+    if day < now_ist().date():
+        return booking_form("That date has passed. Please pick another date.", form, 400)
+
+    if day.weekday() == 6:
+        return booking_form("The clinic is closed on Sundays. Please pick another date.", form, 400)
+
+    if not time:
+        return booking_form("Please select a time slot.", form, 400)
+
+    try:
+        free = available_slots(date)
+    except SheetUnavailable:
+        return booking_form(SAVE_FAILED, form, 503)
+
+    # Also catches a made-up time, a past time today, and a slot someone
+    # else booked while this form was open.
+    if time not in free:
+        return booking_form(
+            "That time is no longer available. Please pick another time.",
+            form, 409
+        )
+
+    # SAVE TO GOOGLE SHEETS
+    try:
+        sheet.append_row([
+            date,
+            time,
+            name,
+            phone,
+            message
+        ])
+    except Exception as e:
+        print(f"Saving booking failed: {e}")
+        return booking_form(SAVE_FAILED, form, 503)
+
+    # Notify only once the booking is saved, so rejected bookings no
+    # longer reach the clinic's Telegram.
+    notify_telegram(name, phone, date, time, message)
+
+    # Redirect after saving, so refreshing the confirmation page can't
+    # send the same booking again.
+    session['last_booking'] = {
+        "name": name,
+        "phone": phone,
+        "date": date,
+        "time": time
+    }
+
+    return redirect('/book/confirmed')
+
+
+@app.route('/book/confirmed')
+def booking_confirmed():
+
+    booking = session.get('last_booking')
+
+    if not booking:
+        return redirect('/book')
+
+    whatsapp_text = (
+        "Hello Doctor, I have booked an appointment through Homeolinks.\n\n"
+        f"Name: {booking['name']}\n"
+        f"Phone: {booking['phone']}\n"
+        f"Date: {booking['date']}\n"
+        f"Time: {booking['time']}"
+    )
+
+    whatsapp_url = "https://wa.me/919313575730?text=" + urllib.parse.quote(whatsapp_text)
+
+    return render_template(
+        "confirmation.html",
+        whatsapp_url=whatsapp_url,
+        **booking
+    )
+
+
+# ---------------- TIME SLOTS ----------------
+@app.route('/get_slots', methods=['POST'])
+def get_slots():
+
+    data = request.get_json(silent=True) or {}
+
+    try:
+        return jsonify(available_slots(data.get('date', '')))
+    except SheetUnavailable:
+        return jsonify({"error": "unavailable"}), 503
 
 # ---------------- ADMIN LOGIN ----------------
 @app.route('/admin-login', methods=['GET', 'POST'])
@@ -340,6 +498,10 @@ def admin():
 @app.route('/delete_appointment/<int:row_number>')
 def delete_appointment(row_number):
 
+    # Without this, anyone who opened this address could delete bookings.
+    if not session.get('admin_logged_in'):
+        return redirect('/admin-login')
+
     records = sheet.get_all_values()
 
     # Make sure the requested row actually exists
@@ -348,6 +510,14 @@ def delete_appointment(row_number):
 
     # Get appointment details before deleting
     appointment = records[row_number - 1]
+
+    # Rows move up when another booking is deleted, so check this row is
+    # still the booking the admin clicked before deleting it.
+    if len(appointment) < 4 or (
+        appointment[0] != request.args.get('date', '') or
+        appointment[1] != request.args.get('time', '')
+    ):
+        return redirect('/admin')
 
     date = appointment[0]
     time = appointment[1]
@@ -373,11 +543,9 @@ Please contact clinic for rescheduling, or book another slot. Sorry for the inco
 Homeolinks Clinic
 '''
 
-    import urllib.parse
-
     encoded_message = urllib.parse.quote(message)
 
-    whatsapp_url = f"https://wa.me/91{phone}?text={encoded_message}"
+    whatsapp_url = f"https://wa.me/{whatsapp_number(phone)}?text={encoded_message}"
 
     return redirect(whatsapp_url)
 
@@ -391,6 +559,10 @@ def logout():
 # ---------------- DELETE PATIENT ----------------
 @app.route('/delete_patient/<int:id>')
 def delete_patient(id):
+
+    # Without this, anyone who opened this address could remove patients.
+    if not session.get('admin_logged_in'):
+        return redirect('/admin-login')
 
     conn = get_db_connection()
     c = conn.cursor()
@@ -430,11 +602,9 @@ If this was done by mistake or you wish to continue treatment, kindly contact th
 Homeolinks Clinic
 '''
 
-    import urllib.parse
-
     encoded_message = urllib.parse.quote(message)
 
-    whatsapp_url = f"https://wa.me/91{phone}?text={encoded_message}"
+    whatsapp_url = f"https://wa.me/{whatsapp_number(phone)}?text={encoded_message}"
 
     return redirect(whatsapp_url)
 
