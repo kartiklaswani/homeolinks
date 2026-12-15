@@ -150,7 +150,7 @@ def faq():
 
 @app.route('/testimonials')
 def testimonials():
-    return render_template('testimonials.html')
+    return redirect('/', code=301)
 
 
 @app.route('/blog/<post>')
@@ -473,10 +473,6 @@ def sitemap():
 
 <url>
 <loc>https://www.homeolinks.in/faq</loc>
-</url>
-
-<url>
-<loc>https://www.homeolinks.in/testimonials</loc>
 </url>
 
 <url>
