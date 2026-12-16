@@ -36,9 +36,13 @@ try:
 except Exception as e:
     sheet = str(e)
 
-TELEGRAM_BOT_TOKEN = "8931605522:AAGamxwdmBX9g8_XPSYXTOcFXVoHcHx8no4"
+# The Telegram bot token is set in Render's Environment settings, not in the
+# code. Without it, bookings are still saved but no Telegram alert is sent.
+TELEGRAM_BOT_TOKEN = os.environ.get("TELEGRAM_BOT_TOKEN", "")
 
-TELEGRAM_CHAT_ID = "8942704437"
+# The chat the alerts go to. It is not a password, so it has a default,
+# but it can be changed in Render's Environment settings too.
+TELEGRAM_CHAT_ID = os.environ.get("TELEGRAM_CHAT_ID", "8942704437")
 
 app = Flask(__name__)
 # Set SECRET_KEY in Render's Environment settings. Without it, a random key
@@ -297,6 +301,10 @@ def notify_telegram(name, phone, date, time, message):
         f"📝 Message: {message}\n\n"
         "— Homeolinks Website"
     )
+
+    if not TELEGRAM_BOT_TOKEN:
+        print("Telegram notification skipped: TELEGRAM_BOT_TOKEN is not set")
+        return
 
     telegram_url = f"https://api.telegram.org/bot{TELEGRAM_BOT_TOKEN}/sendMessage"
 
