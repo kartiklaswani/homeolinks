@@ -1,507 +1,218 @@
 {% extends "base.html" %}
+{% from "_icons.html" import icon %}
+
+{% block title %}Homeopathic Clinic in Vadodara | Dr. Kartik Aswani, BHMS | Homeolinks{% endblock %}
 
 {% block meta %}
-<meta name="description" content="Homeolinks Homeopathic Clinic, Sama Road, Vadodara. Dr. Kartik Aswani, in practice since 2002. Book in clinic or online.">
+<meta name="description" content="Homeolinks Homeopathic Clinic, Sama Road, Vadodara. Personalised homeopathic care with Dr. Kartik Aswani, BHMS, since 2002. Book in-clinic or online consultations.">
+{% endblock %}
+
+{% block head %}
+<link rel="preload" as="image" href="{{ url_for('static', filename='images/hero-main.webp') }}" fetchpriority="high">
 {% endblock %}
 
 {% block content %}
 
-
-<style>
-
-body{
-    background:#f7faf8;
-}
-
-/* HERO SECTION */
-
-.hero{
-    position:relative;
-    height:88vh;
-    overflow:hidden;
-}
-
-.slide{
-    position:absolute;
-    width:100%;
-    height:100%;
-    opacity:0;
-    transition:opacity 1.5s ease-in-out;
-}
-
-.slide img{
-    width:100%;
-    height:100%;
-    object-fit:cover;
-}
-
-.slide.active{
-    opacity:1;
-}
-
-.hero-overlay{
-    position:absolute;
-    inset:0;
-    background:linear-gradient(
-        rgba(0,0,0,0.55),
-        rgba(0,0,0,0.45)
-    );
-    display:flex;
-    align-items:center;
-    justify-content:center;
-    text-align:center;
-    padding:20px;
-}
-
-.hero-content{
-    max-width:850px;
-    color:white;
-}
-
-.hero-content h1{
-    font-size:54px;
-    margin-bottom:20px;
-    line-height:1.2;
-    font-weight:700;
-}
-
-.hero-content p{
-    font-size:21px;
-    line-height:1.8;
-    margin-bottom:30px;
-}
-
-.hero-buttons{
-    display:flex;
-    justify-content:center;
-    gap:18px;
-    flex-wrap:wrap;
-}
-
-.btn-primary{
-    background:#2e7d32;
-    color:white;
-    padding:15px 32px;
-    border-radius:50px;
-    text-decoration:none;
-    font-weight:bold;
-    transition:0.3s;
-    box-shadow:0 6px 20px rgba(0,0,0,0.2);
-}
-
-.btn-primary:hover{
-    background:#1b5e20;
-    transform:translateY(-3px);
-}
-
-.btn-secondary{
-    background:white;
-    color:#1b5e20;
-    padding:15px 32px;
-    border-radius:50px;
-    text-decoration:none;
-    font-weight:bold;
-    transition:0.3s;
-}
-
-.btn-secondary:hover{
-    transform:translateY(-3px);
-}
-
-/* SECTION */
-
-.section{
-    max-width:1200px;
-    margin:auto;
-    padding:90px 20px;
-}
-
-.section-title{
-    text-align:center;
-    margin-bottom:60px;
-}
-
-.section-title h2{
-    color:#1b5e20;
-    font-size:42px;
-    margin-bottom:18px;
-}
-
-.section-title p{
-    color:#555;
-    font-size:19px;
-    max-width:800px;
-    margin:auto;
-    line-height:1.8;
-}
-
-/* SERVICES */
-
-.services-grid{
-    display:grid;
-    grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
-    gap:28px;
-}
-
-.service-card{
-    background:rgba(255,255,255,0.8);
-    backdrop-filter:blur(10px);
-    border-radius:24px;
-    padding:35px 28px;
-    text-decoration:none;
-    color:#333;
-    box-shadow:0 10px 30px rgba(0,0,0,0.08);
-    transition:0.35s;
-    border:1px solid rgba(255,255,255,0.4);
-}
-
-.service-card:hover{
-    transform:translateY(-10px);
-    box-shadow:0 18px 40px rgba(0,0,0,0.14);
-}
-
-.service-card img{
-    width:65px;
-    height:65px;
-    margin-bottom:20px;
-}
-
-.service-card h3{
-    color:#1b5e20;
-    margin-bottom:12px;
-    font-size:24px;
-}
-
-.service-card p{
-    line-height:1.7;
-    color:#555;
-}
-
-/* TRUST SECTION */
-
-.trust-section{
-    background:white;
-    border-radius:28px;
-    padding:60px 40px;
-    box-shadow:0 10px 30px rgba(0,0,0,0.08);
-}
-
-.trust-grid{
-    display:grid;
-    grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
-    gap:30px;
-    text-align:center;
-}
-
-.trust-box h3{
-    color:#2e7d32;
-    font-size:42px;
-    margin-bottom:10px;
-}
-
-.trust-box p{
-    color:#555;
-    font-size:18px;
-}
-
-/* TESTIMONIALS */
-
-.testimonial-grid{
-    display:grid;
-    grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
-    gap:25px;
-}
-
-.testimonial-card{
-    background:white;
-    padding:35px;
-    border-radius:22px;
-    box-shadow:0 8px 25px rgba(0,0,0,0.08);
-    line-height:1.8;
-}
-
-.testimonial-card p{
-    color:#444;
-    font-size:17px;
-}
-
-.testimonial-card h4{
-    margin-top:20px;
-    color:#2e7d32;
-}
-
-/* CTA */
-
-.cta-section{
-    background:linear-gradient(to right,#1b5e20,#2e7d32);
-    color:white;
-    text-align:center;
-    padding:80px 30px;
-    border-radius:30px;
-}
-
-.cta-section h2{
-    font-size:42px;
-    margin-bottom:20px;
-}
-
-.cta-section p{
-    font-size:20px;
-    margin-bottom:35px;
-    line-height:1.8;
-}
-
-/* MOBILE */
-
-@media(max-width:768px){
-
-    .hero{
-        height:75vh;
-    }
-
-    .hero-content h1{
-        font-size:34px;
-    }
-
-    .hero-content p{
-        font-size:17px;
-    }
-
-    .section{
-        padding:70px 18px;
-    }
-
-    .section-title h2{
-        font-size:32px;
-    }
-
-    .cta-section h2{
-        font-size:32px;
-    }
-
-}
-
-</style>
-
-<!-- HERO -->
-
 <section class="hero">
-
-    <div class="slide active">
-        <img src="/static/images/hero1.webp" alt="Homeolinks Homeopathic Clinic, Vadodara">
-    </div>
-
-    <div class="slide">
-        <img src="/static/images/hero2.webp" alt="Homeolinks Homeopathic Clinic, Vadodara">
-    </div>
-
-    <div class="slide">
-        <img src="/static/images/hero3.webp" alt="Homeolinks Homeopathic Clinic, Vadodara">
-    </div>
-
-    <div class="hero-overlay">
-
-        <div class="hero-content">
-
-            <h1>
-                Personalized Homeopathic Care in Vadodara Since 2002
-            </h1>
-
+    <div class="wrap">
+        <div class="hero-text">
+            <span class="eyebrow">Classical homeopathy · Since 2002</span>
+            <h1>Personalised homeopathic care in <em>Vadodara</em></h1>
             <p>
-                Gentle, individual homeopathic care for the whole family with Dr. Kartik Aswani, BHMS.
+                Unhurried, individual consultations for the whole family with Dr. Kartik Aswani, BHMS,
+                at Homeolinks Homeopathic Clinic on Sama Road, or online from wherever you are.
             </p>
 
-            <div class="hero-buttons">
-
-                <a href="/book" class="btn-primary">
-                    Book Appointment
-                </a>
-
-                <a href="/about" class="btn-secondary">
-                    About Clinic
-                </a>
-
+            <div class="hero-actions">
+                <a href="/book" class="btn btn-primary">{{ icon('calendar') }}Book an appointment</a>
+                <a href="tel:+919426338277" class="btn btn-ghost">{{ icon('phone') }}Call 94263 38277</a>
             </div>
 
+            <ul class="hero-facts">
+                <li>{{ icon('award') }}Registered homeopath, Gujarat (G-4643)</li>
+                <li>{{ icon('video') }}In-clinic and online</li>
+            </ul>
         </div>
 
+        <div class="hero-media">
+            <div class="frame">
+                <img src="{{ url_for('static', filename='images/hero-main.webp') }}"
+                     srcset="{{ url_for('static', filename='images/hero-main-600.webp') }} 600w, {{ url_for('static', filename='images/hero-main.webp') }} 1000w"
+                     sizes="(max-width: 960px) 92vw, 520px"
+                     width="1000" height="595"
+                     alt="Homeopathic medicine at Homeolinks Homeopathic Clinic, Vadodara"
+                     fetchpriority="high">
+            </div>
+            <div class="hero-card">
+                <small>First consultation</small>
+                <strong>₹500</strong>
+                <span>Mon to Sat, morning and evening</span>
+            </div>
+        </div>
     </div>
-
 </section>
 
-<!-- INTRO -->
-
-<section class="section">
-
-    <div class="section-title">
-
-        <h2>
-            Natural Healing with Personalized Attention
-        </h2>
-
-        <p>
-            At Homeolinks Homeopathic Clinic, every patient receives an individual consultation based on classical homeopathic principles, alongside their other medical care.
-        </p>
-
+<section class="trust-strip" aria-label="About the clinic in brief">
+    <div class="wrap">
+        <div class="trust-item"><strong>Since 2002</strong><span>Caring for families in Vadodara</span></div>
+        <div class="trust-item"><strong>BHMS</strong><span>Dr. Kartik Aswani, Reg. no. G-4643</span></div>
+        <div class="trust-item"><strong>All ages</strong><span>Children, adults and seniors</span></div>
+        <div class="trust-item"><strong>Online too</strong><span>Consult from any city</span></div>
     </div>
-
 </section>
 
-<!-- SERVICES -->
-
 <section class="section">
-
-    <div class="section-title">
-
-        <h2>
-            How We Can Help
-        </h2>
-
-        <p>
-            Consultations for skin, allergies and breathing, joints and back, women's health, digestion, stress and sleep, and children's health.
-        </p>
-
+    <div class="wrap split">
+        <div class="doctor-panel">
+            <span class="doctor-year">2002</span>
+            <p>The year Dr. Aswani began his own practice in Vadodara, after clinical training in Vadodara and Mumbai.</p>
+            <div class="doctor-sign">
+                <strong>Dr. Kartik Aswani</strong>
+                <span>BHMS · Classical homeopath</span>
+            </div>
+        </div>
+        <div>
+            <span class="eyebrow">Meet the doctor</span>
+            <h2>Dr. Kartik Aswani, BHMS</h2>
+            <p class="lead">
+                Dr. Aswani has practised classical homeopathy in Vadodara since 2002. Every patient
+                receives a detailed consultation that looks at the whole person, not only the symptoms.
+            </p>
+            <ul class="credentials">
+                <li>{{ icon('award') }}<span><b>Dr. V. H. Dave Homoeopathic Medical College, Anand</b><br>BHMS, graduated 2000</span></li>
+                <li>{{ icon('check') }}<span><b>Registered homeopathic doctor</b><br>Council of Homoeopathic System of Medicine, Gujarat (G-4643)</span></li>
+                <li>{{ icon('leaf') }}<span><b>Clinical training in Vadodara and Mumbai</b><br>Including the Dr. M. L. Dhawale Memorial Rural Homoeopathic Hospital</span></li>
+            </ul>
+            <a href="/about" class="btn btn-ghost">More about the clinic {{ icon('arrow') }}</a>
+        </div>
     </div>
-
-    <div class="services-grid">
-
-        <a href="/blog/acne-blog" class="service-card">
-            <img src="/static/images/skin.webp" alt="Skin concerns">
-            <h3>Skin Concerns</h3>
-            <p>Acne, eczema, psoriasis and chronic skin allergies.</p>
-        </a>
-
-        <a href="/blog/allergy-blog" class="service-card">
-            <img src="/static/images/allergy.webp" alt="Allergies">
-            <h3>Allergies</h3>
-            <p>Sinus allergy, dust allergy, allergic asthma and respiratory sensitivity.</p>
-        </a>
-
-        <a href="/blog/arthritis-blog" class="service-card">
-            <img src="/static/images/joint.webp" alt="Joints and back">
-            <h3>Joint & Spine Care</h3>
-            <p>Arthritis, cervical pain, back pain, sciatica and stiffness.</p>
-        </a>
-
-        <a href="/blog/pcos-blog" class="service-card">
-            <img src="/static/images/hormone.webp" alt="Women's health">
-            <h3>Women's Health</h3>
-            <p>PCOS, thyroid imbalance, menstrual disorders and hormonal wellness.</p>
-        </a>
-
-        <a href="/blog/acidity-blog" class="service-card">
-            <img src="/static/images/digestive.webp" alt="Digestion">
-            <h3>Digestion</h3>
-            <p>Acidity, IBS, constipation, bloating and digestive imbalance.</p>
-        </a>
-
-        <a href="/blog/anxiety-blog" class="service-card">
-            <img src="/static/images/stress.webp" alt="Stress and sleep">
-            <h3>Stress & Anxiety</h3>
-            <p>Emotional wellness, sleep problems, anxiety and stress management.</p>
-        </a>
-
-        <a href="/blog/children-blog" class="service-card">
-            <img src="/static/images/child.webp" alt="Children's health">
-            <h3>Children’s Care</h3>
-            <p>Immunity support, allergies, recurrent infections and holistic child care.</p>
-        </a>
-
-    </div>
-
 </section>
 
-<!-- TRUST -->
-
-<section class="section">
-
-    <div class="trust-section">
-
-        <div class="trust-grid">
-
-            <div class="trust-box">
-                <h3>20+</h3>
-                <p>Years of Clinical Experience</p>
-            </div>
-
-            <div class="trust-box">
-                <h3>2002</h3>
-                <p>Serving Vadodara Since</p>
-            </div>
-
-            <div class="trust-box">
-                <h3>Holistic</h3>
-                <p>Personalized Constitutional Care</p>
-            </div>
-
-            <div class="trust-box">
-                <h3>Family</h3>
-                <p>Care for All Ages</p>
-            </div>
-
+<section class="section section-alt">
+    <div class="wrap">
+        <div class="section-head">
+            <span class="eyebrow">Areas of care</span>
+            <h2>How we can help</h2>
+            <p>Individual homeopathic care for long-standing and everyday health concerns.</p>
         </div>
 
+        <div class="care-grid">
+            <a href="/blog/acne-blog" class="care-card">
+                <span class="icon">{{ icon('skin') }}</span>
+                <h3>Skin</h3>
+                <p>Acne, eczema, psoriasis and long-standing skin allergies.</p>
+                <span class="more">Read the guide</span>
+            </a>
+            <a href="/blog/allergy-blog" class="care-card">
+                <span class="icon">{{ icon('breath') }}</span>
+                <h3>Allergies and breathing</h3>
+                <p>Sinus and dust allergy, allergic asthma and recurring colds.</p>
+                <span class="more">Read the guide</span>
+            </a>
+            <a href="/blog/arthritis-blog" class="care-card">
+                <span class="icon">{{ icon('joint') }}</span>
+                <h3>Joints and spine</h3>
+                <p>Arthritis, cervical and back pain, sciatica and stiffness.</p>
+                <span class="more">Read the guide</span>
+            </a>
+            <a href="/blog/pcos-blog" class="care-card">
+                <span class="icon">{{ icon('flower') }}</span>
+                <h3>Women's health</h3>
+                <p>PCOS, thyroid concerns, irregular periods and hormonal health.</p>
+                <span class="more">Read the guide</span>
+            </a>
+            <a href="/blog/acidity-blog" class="care-card">
+                <span class="icon">{{ icon('digest') }}</span>
+                <h3>Digestion</h3>
+                <p>Acidity, IBS, constipation and bloating.</p>
+                <span class="more">Read the guide</span>
+            </a>
+            <a href="/blog/anxiety-blog" class="care-card">
+                <span class="icon">{{ icon('moon') }}</span>
+                <h3>Stress and sleep</h3>
+                <p>Stress, anxiety, sleep problems and emotional wellbeing.</p>
+                <span class="more">Read the guide</span>
+            </a>
+            <a href="/blog/children-blog" class="care-card">
+                <span class="icon">{{ icon('child') }}</span>
+                <h3>Children</h3>
+                <p>Recurring infections, allergies and overall health in children.</p>
+                <span class="more">Read the guide</span>
+            </a>
+            <a href="/services" class="care-card">
+                <span class="icon">{{ icon('leaf') }}</span>
+                <h3>All treatments</h3>
+                <p>See every area of care and our health guides.</p>
+                <span class="more">View treatments</span>
+            </a>
+        </div>
     </div>
-
 </section>
 
-<!-- SAFETY NOTE -->
 <section class="section">
-    <div class="section-title">
-        <p style="background:#fff8e1;border-left:4px solid #f9a825;padding:14px 18px;border-radius:8px;text-align:left;max-width:800px;margin:0 auto;">
-            Homeopathy works alongside your other medical care, not instead of it. Please don't stop any prescribed medicine without asking your doctor. In an emergency, call 108.
-        </p>
+    <div class="wrap">
+        <div class="section-head">
+            <span class="eyebrow">Your first visit</span>
+            <h2>What to expect</h2>
+        </div>
+        <div class="steps">
+            <div class="step">
+                <h3>Book a time</h3>
+                <p>Pick a morning or evening slot online, or call or WhatsApp the clinic. Online consultations are available too.</p>
+            </div>
+            <div class="step">
+                <h3>A detailed consultation</h3>
+                <p>Dr. Aswani takes a full history: your complaints, past health, lifestyle, sleep and stress. Bring any reports and a list of current medicines.</p>
+            </div>
+            <div class="step">
+                <h3>Your individual plan</h3>
+                <p>You receive medicines chosen for you, with regular follow-ups to review your progress.</p>
+            </div>
+        </div>
     </div>
 </section>
 
-<!-- CTA -->
+<section class="section section-sand">
+    <div class="wrap">
+        <div class="section-head">
+            <span class="eyebrow">Visit the clinic</span>
+            <h2>On Sama Road, Vadodara</h2>
+        </div>
+        <div class="visit">
+            <div class="info-card">
+                <h3>Address</h3>
+                <p>FF-9, Amar Complex, Sama Road,<br>near Navrachana School Circle,<br>Vadodara, Gujarat 390008</p>
+                <p style="margin-top:14px;"><a href="https://maps.google.com/?cid=3642976347106602163" target="_blank" rel="noopener">Get directions on Google Maps</a></p>
+                <p style="margin-top:14px;">
+                    <a href="tel:+919426338277">+91 94263 38277</a><br>
+                    <a href="tel:+919313575730">+91 93135 75730</a>
+                </p>
+            </div>
+            <div class="info-card">
+                <h3>Timings</h3>
+                <table class="hours">
+                    <tr><td>Monday to Saturday</td><td>10:00 am to 1:00 pm</td></tr>
+                    <tr><td></td><td>5:30 pm to 8:30 pm</td></tr>
+                    <tr><td>Sunday</td><td>Closed</td></tr>
+                </table>
+            </div>
+        </div>
+    </div>
+</section>
 
 <section class="section">
-
-    <div class="cta-section">
-
-        <h2>
-            Book a Consultation
-        </h2>
-
-        <p>
-            See Dr. Kartik Aswani at Homeolinks, Sama Road, in the clinic or online. First consultation: ₹500.
-        </p>
-
-        <a href="/book" class="btn-secondary">
-            Book Appointment
-        </a>
-
+    <div class="wrap">
+        <div class="cta-band">
+            <div>
+                <h2>Book your consultation</h2>
+                <p>See Dr. Kartik Aswani at the clinic or online. First consultation ₹500.</p>
+            </div>
+            <div class="cta-actions">
+                <a href="/book" class="btn btn-light">Book an appointment</a>
+                <a href="tel:+919313575730" class="btn btn-outline-light">Call the clinic</a>
+            </div>
+        </div>
     </div>
-
 </section>
-
-<!-- SLIDER SCRIPT -->
-
-<script>
-
-let slides = document.querySelectorAll(".slide");
-let currentSlide = 0;
-
-function showSlides(){
-
-    slides.forEach(slide => {
-        slide.classList.remove("active");
-    });
-
-    currentSlide++;
-
-    if(currentSlide >= slides.length){
-        currentSlide = 0;
-    }
-
-    slides[currentSlide].classList.add("active");
-
-    setTimeout(showSlides, 5000);
-}
-
-setTimeout(showSlides, 5000);
-
-</script>
 
 {% endblock %}

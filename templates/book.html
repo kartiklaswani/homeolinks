@@ -1,420 +1,124 @@
 {% extends "base.html" %}
+{% from "_icons.html" import icon, whatsapp %}
+
+{% block title %}Book an Appointment | Homeolinks Homeopathic Clinic, Vadodara{% endblock %}
 
 {% block meta %}
-<meta name="description" content="Book a homeopathic consultation at Homeolinks, Sama Road, Vadodara, in clinic or online.">
+<meta name="description" content="Book a homeopathic consultation with Dr. Kartik Aswani at Homeolinks, Sama Road, Vadodara. Choose a morning or evening slot, in clinic or online. First consultation ₹500.">
 {% endblock %}
+
+{# The booking form sits right under the header, so the phone action bar is left off here. #}
+{% block body_class %}no-mobile-bar{% endblock %}
+{% block actions %}{% endblock %}
 
 {% block content %}
 
-
-<style>
-
-body{
-    background:#f7faf8;
-}
-
-/* HERO */
-
-.hero-section{
-    background:linear-gradient(to right,#f1f8f4,#ffffff);
-    padding:90px 20px;
-    text-align:center;
-    border-radius:0 0 40px 40px;
-}
-
-.hero-section h1{
-    color:#1b5e20;
-    font-size:52px;
-    margin-bottom:20px;
-}
-
-.hero-section p{
-    color:#555;
-    font-size:20px;
-    line-height:1.9;
-    max-width:850px;
-    margin:auto;
-}
-
-/* MAIN SECTION */
-
-.booking-section{
-    max-width:1200px;
-    margin:auto;
-    padding:80px 20px;
-    display:grid;
-    grid-template-columns:1fr 1fr;
-    gap:40px;
-    align-items:start;
-}
-
-/* INFO CARD */
-
-.info-card{
-    background:white;
-    padding:45px;
-    border-radius:28px;
-    box-shadow:0 12px 35px rgba(0,0,0,0.08);
-}
-
-.info-card h2{
-    color:#1b5e20;
-    font-size:36px;
-    margin-bottom:25px;
-}
-
-.info-card p{
-    color:#555;
-    line-height:1.9;
-    font-size:17px;
-    margin-bottom:20px;
-}
-
-.info-list{
-    margin-top:30px;
-}
-
-.info-list div{
-    margin-bottom:18px;
-    color:#444;
-    font-size:17px;
-}
-
-/* FORM CARD */
-
-.form-card{
-    background:rgba(255,255,255,0.92);
-    backdrop-filter:blur(10px);
-    padding:45px;
-    border-radius:30px;
-    box-shadow:0 15px 40px rgba(0,0,0,0.10);
-    border:1px solid rgba(255,255,255,0.5);
-}
-
-.form-card h2{
-    text-align:center;
-    color:#1b5e20;
-    margin-bottom:35px;
-    font-size:38px;
-}
-
-/* FORM */
-
-.form-group{
-    margin-bottom:22px;
-}
-
-label{
-    display:block;
-    margin-bottom:8px;
-    font-weight:600;
-    color:#333;
-    font-size:15px;
-}
-
-input,
-textarea{
-    width:100%;
-    padding:16px;
-    border:1px solid #d6e5d8;
-    border-radius:14px;
-    font-size:15px;
-    transition:0.3s;
-    background:#fafdfb;
-    box-sizing:border-box;
-}
-
-input:focus,
-textarea:focus{
-    border-color:#2e7d32;
-    outline:none;
-    box-shadow:0 0 0 4px rgba(46,125,50,0.12);
-}
-
-/* SLOT BOX */
-
-.slots{
-    display:flex;
-    flex-wrap:wrap;
-    gap:12px;
-    margin-top:15px;
-}
-
-.slot{
-    padding:12px 18px;
-    border:1px solid #2e7d32;
-    border-radius:50px;
-    cursor:pointer;
-    transition:0.3s;
-    color:#1b5e20;
-    font-weight:500;
-    background:white;
-}
-
-.slot:hover{
-    background:#2e7d32;
-    color:white;
-}
-
-.selected{
-    background:#2e7d32;
-    color:white;
-}
-
-/* MESSAGES */
-
-.slot-msg{
-    display:none;
-    margin-top:12px;
-    color:#b71c1c;
-    font-size:15px;
-}
-
-.form-error{
-    background:#fdecea;
-    color:#b71c1c;
-    border:1px solid #f5c2c0;
-    padding:14px 18px;
-    border-radius:14px;
-    margin-bottom:25px;
-    font-size:15px;
-}
-
-button:disabled{
-    opacity:0.7;
-    cursor:default;
-}
-
-/* BUTTON */
-
-button{
-    width:100%;
-    background:linear-gradient(to right,#1b5e20,#2e7d32);
-    color:white;
-    padding:16px;
-    border:none;
-    border-radius:50px;
-    font-size:17px;
-    font-weight:bold;
-    cursor:pointer;
-    transition:0.3s;
-    margin-top:10px;
-    box-sizing:border-box;
-}
-
-button:hover{
-    transform:translateY(-3px);
-    box-shadow:0 10px 25px rgba(0,0,0,0.15);
-}
-
-/* TRUST */
-
-.trust-note{
-    margin-top:25px;
-    text-align:center;
-    color:#666;
-    font-size:14px;
-    line-height:1.7;
-}
-
-/* MOBILE */
-
-@media(max-width:900px){
-
-    .booking-section{
-        grid-template-columns:1fr;
-    }
-
-    .form-card{
-        order:1;
-    }
-
-    .info-card{
-        order:2;
-    }
-
-}
-
-@media(max-width:768px){
-
-    .hero-section{
-        padding:70px 20px;
-    }
-
-    .hero-section h1{
-        font-size:36px;
-    }
-
-    .hero-section p{
-        font-size:17px;
-    }
-
-    .form-card,
-    .info-card{
-        padding:30px;
-    }
-
-    .form-card h2{
-        font-size:30px;
-    }
-
-    .info-card h2{
-        font-size:30px;
-    }
-
-}
-
-</style>
-
-<!-- HERO -->
-
-<section class="hero-section">
-
-    <h1>
-        Book Your Appointment
-    </h1>
-
-    <p>
-        Schedule your personalized consultation at Homeolinks Homeopathic Clinic in Vadodara for holistic, compassionate, and individualized healthcare with Dr. Kartik Aswani.
-    </p>
-
-</section>
-
-<!-- BOOKING SECTION -->
-
-<section class="booking-section">
-
-    <!-- LEFT INFO -->
-
-    <div class="info-card">
-
-        <h2>
-            Personalized Homeopathic Consultation
-        </h2>
-
-        <p>
-            Every patient at Homeolinks Clinic receives a detailed consultation and an individual plan.
-        </p>
-
-        <p>
-            Book a consultation with Dr. Kartik Aswani for yourself or your family, in the clinic or online.
-        </p>
-
-        <div class="info-list">
-
-            <div>✔ Practising Since 2002</div>
-            <div>✔ Personalized Constitutional Treatment</div>
-            <div>✔ First Consultation: ₹500</div>
-            <div>✔ Online & In-Clinic Consultation</div>
-            <div>✔ Sama Road, Vadodara</div>
-
+<section class="book-page">
+    <div class="wrap">
+
+        <div class="book-head">
+            <h1>Book an appointment</h1>
+            <p>Dr. Kartik Aswani, BHMS · In clinic or online · First consultation ₹500</p>
         </div>
 
+        <div class="book-grid">
+
+            <div class="form-card">
+
+                {% if error %}
+                <div class="form-error" role="alert">{{ error }}</div>
+                {% endif %}
+
+                <form method="POST" action="/book" id="booking-form">
+
+                    <div class="form-row">
+                        <div class="field">
+                            <label for="name">Full name</label>
+                            <input type="text" id="name" name="name" maxlength="100" autocomplete="name"
+                                   value="{{ form.name or '' }}" required>
+                        </div>
+
+                        <div class="field">
+                            <label for="phone">Mobile number</label>
+                            <input type="tel" id="phone" name="phone" inputmode="tel" autocomplete="tel"
+                                   placeholder="10-digit mobile number" value="{{ form.phone or '' }}" required>
+                        </div>
+                    </div>
+
+                    <div class="field">
+                        <label for="date">Date</label>
+                        <input type="date" name="date" id="date" min="{{ min_date }}"
+                               value="{{ form.date or '' }}" required>
+                    </div>
+
+                    <div class="field">
+                        <span class="label" id="slots-label">Time</span>
+                        <div class="slots" id="slots" role="group" aria-labelledby="slots-label"></div>
+                        <p class="slot-hint">Choose a date to see the times that are free.</p>
+                        <div class="slot-msg" id="slot-msg" role="status"></div>
+                        <input type="hidden" name="time" id="time">
+                    </div>
+
+                    <div class="field">
+                        <label for="message">Anything you'd like the doctor to know <span class="optional">(optional)</span></label>
+                        <textarea id="message" name="message" rows="3" maxlength="1000"
+                                  placeholder="For example, your main concern, or that you'd like an online consultation">{{ form.message or '' }}</textarea>
+                    </div>
+
+                    <button type="submit" id="book-btn" class="btn btn-primary submit-btn">
+                        Confirm Appointment
+                    </button>
+
+                    <p class="form-note">
+                        Your details stay private with the clinic. After booking, tap
+                        "Notify Clinic on WhatsApp" so we can confirm your time.
+                    </p>
+
+                </form>
+
+            </div>
+
+            <aside class="book-aside">
+
+                <div class="aside-card dark">
+                    <h2>First consultation</h2>
+                    <div class="fee">₹500</div>
+                    <p style="margin:8px 0 0;">A detailed one-to-one consultation, in the clinic or online.</p>
+                </div>
+
+                <div class="aside-card">
+                    <h2>Before your visit</h2>
+                    <ul class="checklist">
+                        <li>{{ icon('check') }}<span>Bring any recent reports and a list of medicines you take, so your plan fits around them.</span></li>
+                        <li>{{ icon('clock') }}<span>Monday to Saturday, 10 am to 1 pm and 5:30 to 8:30 pm.</span></li>
+                        <li>{{ icon('pin') }}<span>FF-9, Amar Complex, Sama Road, near Navrachana School Circle, Vadodara. <a href="https://maps.google.com/?cid=3642976347106602163" target="_blank" rel="noopener">Directions</a></span></li>
+                    </ul>
+                </div>
+
+                <div class="aside-card">
+                    <h2>Prefer to call?</h2>
+                    <ul class="checklist">
+                        <li>{{ icon('phone') }}<span><a href="tel:+919426338277">+91 94263 38277</a> or <a href="tel:+919313575730">+91 93135 75730</a></span></li>
+                        <li>{{ icon('mail') }}<span><a href="https://wa.me/919313575730?text=Hello%20Doctor%20Kartik,%20I%20would%20like%20to%20book%20an%20appointment." target="_blank" rel="noopener">Message us on WhatsApp</a></span></li>
+                    </ul>
+                </div>
+
+            </aside>
+
+        </div>
     </div>
-
-    <!-- FORM -->
-
-    <div class="form-card">
-
-        <h2>
-            Schedule Consultation
-        </h2>
-
-        {% if error %}
-        <div class="form-error" role="alert">{{ error }}</div>
-        {% endif %}
-
-        <form method="POST" action="/book" id="booking-form">
-
-            <div class="form-group">
-
-                <label>Name</label>
-
-                <input type="text" name="name" maxlength="100" value="{{ form.name or '' }}" required>
-
-            </div>
-
-            <div class="form-group">
-
-                <label>Phone Number</label>
-
-                <input
-                    type="tel"
-                    name="phone"
-                    inputmode="tel"
-                    autocomplete="tel"
-                    placeholder="10-digit mobile number"
-                    value="{{ form.phone or '' }}"
-                    required
-                >
-
-            </div>
-
-            <div class="form-group">
-
-                <label>Select Date</label>
-
-                <input
-                    type="date"
-                    name="date"
-                    id="date"
-                    min="{{ min_date }}"
-                    value="{{ form.date or '' }}"
-                    required
-                >
-
-            </div>
-
-            <div class="form-group">
-
-                <label>Select Time Slot</label>
-
-                <div class="slots" id="slots"></div>
-
-                <div class="slot-msg" id="slot-msg" role="status"></div>
-
-                <input type="hidden" name="time" id="time">
-
-            </div>
-
-            <div class="form-group">
-
-                <label>Message (Optional)</label>
-
-                <textarea
-                    name="message"
-                    rows="4"
-                    maxlength="1000"
-                >{{ form.message or '' }}</textarea>
-
-            </div>
-
-            <button type="submit" id="book-btn">
-                Confirm Appointment
-            </button>
-
-            <div class="trust-note">
-
-                Your information remains private and confidential.
-
-            </div>
-
-            <div class="trust-note">
-                After you book, tap "Notify Clinic on WhatsApp" on the next screen so we can confirm your time. First consultation fee: ₹500. Online consultations are also available.
-            </div>
-
-            <div class="trust-note">
-                Homeopathy works alongside your other medical care, not instead of it. Please don't stop any prescribed medicine without asking your doctor. In an emergency, call 108.
-            </div>
-
-        </form>
-
-    </div>
-
 </section>
 
-<!-- SCRIPT -->
-
 {% include "_slot_script.html" %}
+
+<script>
+(function(){
+    var date = document.getElementById("date");
+    var hint = document.querySelector(".slot-hint");
+    function update(){ hint.style.display = date.value ? "none" : ""; }
+    date.addEventListener("change", update);
+    update();
+})();
+</script>
 
 {% endblock %}

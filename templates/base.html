@@ -1,325 +1,218 @@
+{% from "_icons.html" import icon, whatsapp, instagram, facebook %}
+{%- set site_url = "https://www.homeolinks.in" -%}
 <!DOCTYPE html>
-<html>
+<html lang="en-IN">
 <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
 
-    <title>Homeolinks Clinic</title>
+    <title>{% block title %}Homeolinks Homeopathic Clinic, Vadodara | Dr. Kartik Aswani{% endblock %}</title>
+    {% block meta %}
+    <meta name="description" content="Homeolinks Homeopathic Clinic on Sama Road, Vadodara. Dr. Kartik Aswani, BHMS, in practice since 2002. In-clinic and online consultations.">
+    {% endblock %}
+    {% block robots %}{% endblock %}
+    <link rel="canonical" href="{% block canonical %}{{ site_url }}{{ request.path }}{% endblock %}">
 
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Homeolinks Homeopathic Clinic">
+    <meta property="og:locale" content="en_IN">
+    <meta property="og:url" content="{{ site_url }}{{ request.path }}">
+    <meta property="og:title" content="{{ self.title()|trim }}">
+    <meta property="og:image" content="{{ site_url }}/static/images/og-image.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="theme-color" content="#163a28">
 
-    {% block meta %}{% endblock %}
+    <link rel="icon" type="image/png" sizes="48x48" href="{{ url_for('static', filename='images/favicon-48.png') }}">
+    <link rel="apple-touch-icon" href="{{ url_for('static', filename='images/apple-touch-icon.png') }}">
 
-    <style>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400&family=Inter:wght@400;500;600&display=swap">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/site.css') }}?v=4">
 
-        body {
-            margin: 0;
-            font-family: Arial, sans-serif;
-            background: #f5f5f5;
-        }
-
-        /* NAVBAR */
-        .navbar {
-            background: white;
-            padding: 14px 20px;
-            position: sticky;
-            top: 0;
-            z-index: 1000;
-            box-shadow: 0 2px 10px rgba(0,0,0,0.08);
-        }
-
-        .nav-top {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-
-        .logo {
-            font-size: 24px;
-            font-weight: bold;
-        }
-
-        /* HAMBURGER */
-        .menu-btn {
-            font-size: 30px;
-            cursor: pointer;
-            user-select: none;
-            color: #2e7d32;
-        }
-
-        /* NAV LINKS */
-        .nav-links {
-            display: none;
-            flex-direction: column;
-            margin-top: 15px;
-            gap: 12px;
-        }
-
-        .nav-links a {
-            color: #2e7d32;
-            text-decoration: none;
-            font-size: 18px;
-            padding: 10px 14px;
-            border-radius: 8px;
-            transition: 0.2s;
-            font-weight: 600;
-        }
-
-        .nav-links a:hover {
-            background: #e8f5e9;
-        }
-
-        .nav-links.show {
-            display: flex;
-        }
-
-        /* CONTENT */
-        .content {
-            padding: 20px;
-        }
-
-        /* DESKTOP VIEW */
-        @media(min-width: 768px) {
-
-            .menu-btn {
-                display: none;
+    {# The clinic's details for Google: name, address, phone, hours and map. #}
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "MedicalClinic",
+        "@id": "{{ site_url }}/#clinic",
+        "name": "Homeolinks Homeopathic Clinic",
+        "url": "{{ site_url }}/",
+        "logo": "{{ site_url }}/static/images/logo.png",
+        "image": "{{ site_url }}/static/images/og-image.jpg",
+        "description": "Classical homeopathy clinic on Sama Road, Vadodara, run by Dr. Kartik Aswani, BHMS, since 2002. In-clinic and online consultations.",
+        "telephone": "+91-94263-38277",
+        "email": "homeolinks@gmail.com",
+        "medicalSpecialty": "Homeopathic",
+        "address": {
+            "@type": "PostalAddress",
+            "streetAddress": "FF-9, Amar Complex, Sama Road, near Navrachana School Circle",
+            "addressLocality": "Vadodara",
+            "addressRegion": "Gujarat",
+            "postalCode": "390008",
+            "addressCountry": "IN"
+        },
+        "geo": {
+            "@type": "GeoCoordinates",
+            "latitude": 22.3388991,
+            "longitude": 73.1923481
+        },
+        "hasMap": "https://maps.google.com/?cid=3642976347106602163",
+        "openingHoursSpecification": [
+            {
+                "@type": "OpeningHoursSpecification",
+                "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
+                "opens": "10:00",
+                "closes": "13:00"
+            },
+            {
+                "@type": "OpeningHoursSpecification",
+                "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
+                "opens": "17:30",
+                "closes": "20:30"
             }
-
-            .nav-links {
-                display: flex !important;
-                flex-direction: row;
-                margin-top: 0;
-                gap: 18px;
-            }
-
-            .nav-links a {
-                padding: 8px 14px;
-            }
-        }
-
-    </style>
-
-</head>
-
-<body>
-
-    <!-- NAVBAR -->
-    <div class="navbar">
-
-        <div class="nav-top">
-
-            <div class="logo">
-
-    <a href="/">
-        <img src="{{ url_for('static', filename='images/logo.png') }}"
-             alt="Homeolinks Clinic"
-             style="height:70px;">
-    </a>
-
-</div>
-
-            <!-- HAMBURGER -->
-            <div class="menu-btn" onclick="toggleMenu()">
-                ☰
-            </div>
-
-        </div>
-
-        <!-- LINKS -->
-        <div class="nav-links" id="navLinks">
-
-            <a href="/">Home</a>
-            <a href="/services">Services</a>
-            <a href="/about">About</a>
-            <a href="/contact">Contact</a>
-            <a href="/faq">FAQ</a>
-            <a href="/book">Book Appointment</a>
-
-        </div>
-
-    </div>
-
-    <!-- PAGE CONTENT -->
-    <div class="content">
-
-        {% block content %}
-        {% endblock %}
-
-    </div>
-
-    <!-- FOOTER -->
-    <footer style="background:#2e7d32;color:white;padding:22px 20px 110px;text-align:center;font-size:15px;line-height:1.7;">
-        <strong>Homeolinks Homeopathic Clinic</strong><br>
-        FF-9, Amar Complex, Sama Road, near Navrachana School Circle, Vadodara 390008<br>
-        Mon to Sat, 10 am to 1 pm and 5:30 to 8:30 pm<br>
-        Call or WhatsApp
-        <a href="tel:+919426338277" style="color:white;">94263 38277</a> /
-        <a href="tel:+919313575730" style="color:white;">93135 75730</a>
-    </footer>
-
-    <script>
-
-        function toggleMenu() {
-            document.getElementById("navLinks").classList.toggle("show");
-        }
-
+        ],
+        "contactPoint": [
+            {"@type": "ContactPoint", "telephone": "+91-94263-38277", "contactType": "appointments"},
+            {"@type": "ContactPoint", "telephone": "+91-93135-75730", "contactType": "appointments"}
+        ],
+        "employee": {
+            "@type": "Physician",
+            "name": "Dr. Kartik Aswani",
+            "honorificSuffix": "BHMS",
+            "medicalSpecialty": "Homeopathic"
+        },
+        "sameAs": [
+            "https://www.instagram.com/homeolinks/",
+            "https://www.facebook.com/homeolinksclinic/"
+        ]
+    }
     </script>
 
-<!-- Social Media Floating Icons -->
+    {% block head %}{% endblock %}
+</head>
 
-<div class="social-float">
+<body class="{% block body_class %}{% endblock %}">
 
-    <a
-        href="https://www.instagram.com/homeolinks/"
-        target="_blank"
-        class="instagram-btn"
-    >
-        <img
-            src="https://cdn-icons-png.flaticon.com/512/2111/2111463.png"
-            alt="Instagram"
-        >
-    </a>
+<a class="skip-link" href="#main">Skip to content</a>
 
-    <a
-        href="https://www.facebook.com/homeolinksclinic/"
-        target="_blank"
-        class="facebook-btn"
-    >
-        <img
-            src="https://cdn-icons-png.flaticon.com/512/733/733547.png"
-            alt="Facebook"
-        >
-    </a>
-
+<div class="topbar">
+    <div class="wrap">
+        <span>Sama Road, Vadodara &nbsp;·&nbsp; Mon to Sat, 10 am to 1 pm and 5:30 to 8:30 pm</span>
+        <span class="topbar-right">
+            <a href="tel:+919426338277">+91 94263 38277</a>
+            <a href="tel:+919313575730">+91 93135 75730</a>
+        </span>
+    </div>
 </div>
 
-<style>
+<header class="site-header">
+    <div class="wrap">
+        <a href="/" class="brand" aria-label="Homeolinks Homeopathic Clinic, home">
+            <img src="{{ url_for('static', filename='images/logo-360.webp') }}"
+                 alt="Homeolinks Homeopathic Clinic" width="360" height="138">
+        </a>
 
-.social-float{
-    position:fixed;
-    right:20px;
-    bottom:95px;
-    display:flex;
-    flex-direction:column;
-    gap:12px;
-    z-index:9999;
-}
+        {%- set nav = [
+            ('/', 'Home'),
+            ('/about', 'About'),
+            ('/services', 'Treatments'),
+            ('/faq', 'FAQ'),
+            ('/contact', 'Contact'),
+        ] %}
+        <nav class="main-nav" id="main-nav" aria-label="Main">
+            {% for href, label in nav %}
+            <a href="{{ href }}"{% if request.path == href %} aria-current="page"{% endif %}>{{ label }}</a>
+            {% endfor %}
+            <a href="/book" class="nav-book">Book Appointment</a>
+            <a href="/book" class="btn btn-primary header-cta">Book Appointment</a>
+        </nav>
 
-.social-float a{
-    width:52px;
-    height:52px;
-    border-radius:50%;
-    display:flex;
-    align-items:center;
-    justify-content:center;
-    box-shadow:0 4px 12px rgba(0,0,0,0.25);
-    transition:0.3s;
-}
+        <button class="menu-toggle" type="button" aria-controls="main-nav" aria-expanded="false" aria-label="Open menu">
+            {{ icon('menu') }}
+        </button>
+    </div>
+</header>
 
-.social-float a:hover{
-    transform:scale(1.08);
-}
+<main id="main">
+{% block content %}{% endblock %}
+</main>
 
-.instagram-btn{
-    background:white;
-}
+<footer class="site-footer">
+    <div class="wrap">
+        <div class="footer-grid">
+            <div class="footer-brand">
+                <img src="{{ url_for('static', filename='images/logo-360.webp') }}" alt="Homeolinks Homeopathic Clinic" width="360" height="138" loading="lazy">
+                <p>Classical homeopathy on Sama Road, Vadodara, since 2002.</p>
+                <p>Dr. Kartik Aswani, BHMS<br>Reg. no. G-4643, Gujarat</p>
+                <div class="socials">
+                    <a href="https://www.instagram.com/homeolinks/" target="_blank" rel="noopener" aria-label="Homeolinks on Instagram">{{ instagram() }}</a>
+                    <a href="https://www.facebook.com/homeolinksclinic/" target="_blank" rel="noopener" aria-label="Homeolinks on Facebook">{{ facebook() }}</a>
+                </div>
+            </div>
 
-.facebook-btn{
-    background:white;
-}
+            <div>
+                <h2>Visit</h2>
+                <p>FF-9, Amar Complex, Sama Road,<br>near Navrachana School Circle,<br>Vadodara, Gujarat 390008</p>
+                <p><a href="https://maps.google.com/?cid=3642976347106602163" target="_blank" rel="noopener">Get directions</a></p>
+            </div>
 
-.social-float img{
-    width:28px;
-    height:28px;
-}
+            <div>
+                <h2>Timings</h2>
+                <p>Monday to Saturday<br>10:00 am to 1:00 pm<br>5:30 pm to 8:30 pm</p>
+                <p>Sunday closed</p>
+            </div>
 
-@media(max-width:768px){
+            <div>
+                <h2>Contact</h2>
+                <ul class="footer-links">
+                    <li><a href="tel:+919426338277">+91 94263 38277</a></li>
+                    <li><a href="tel:+919313575730">+91 93135 75730</a></li>
+                    <li><a href="mailto:homeolinks@gmail.com">homeolinks@gmail.com</a></li>
+                    <li><a href="/book">Book an appointment</a></li>
+                    <li><a href="/services#guides">Health guides</a></li>
+                </ul>
+            </div>
+        </div>
 
-    .social-float{
-        right:15px;
-        bottom:85px;
-    }
+        <div class="footer-bottom">
+            <span>© {{ now_year }} Homeolinks Homeopathic Clinic, Vadodara</span>
+            <span>In-clinic and online consultations</span>
+        </div>
+    </div>
+</footer>
 
-    .social-float a{
-        width:46px;
-        height:46px;
-    }
-
-    .social-float img{
-        width:24px;
-        height:24px;
-    }
-
-}
-
-</style>
-
-<!-- WhatsApp Floating Button -->
-
-<a
-    href="https://wa.me/919313575730?text=Hello%20Doctor%20Kartik,%20I%20would%20like%20to%20know%20more%20about%20homeopathic%20treatment."
-    class="whatsapp-float"
-    target="_blank"
->
-    <img
-        src="https://cdn-icons-png.flaticon.com/512/733/733585.png"
-        alt="WhatsApp"
-    >
-    <span>Chat With Us</span>
+{% block actions %}
+<a class="wa-float" target="_blank" rel="noopener"
+   href="https://wa.me/919313575730?text=Hello%20Doctor%20Kartik,%20I%20would%20like%20to%20know%20more%20about%20homeopathic%20treatment."
+   aria-label="Chat with the clinic on WhatsApp">
+    {{ whatsapp() }}<span>Chat with us</span>
 </a>
 
-<style>
+<nav class="mobile-bar" aria-label="Quick actions">
+    <a href="tel:+919426338277">{{ icon('phone') }}Call</a>
+    <a class="wa" target="_blank" rel="noopener"
+       href="https://wa.me/919313575730?text=Hello%20Doctor%20Kartik,%20I%20would%20like%20to%20know%20more%20about%20homeopathic%20treatment.">{{ whatsapp() }}WhatsApp</a>
+    <a class="book" href="/book">{{ icon('calendar') }}Book</a>
+</nav>
+{% endblock %}
 
-.whatsapp-float{
-    position:fixed;
-    bottom:20px;
-    right:20px;
-    background:#25D366;
-    color:white;
-    padding:12px 18px;
-    border-radius:50px;
-    display:flex;
-    align-items:center;
-    gap:10px;
-    text-decoration:none;
-    font-weight:bold;
-    box-shadow:0 4px 12px rgba(0,0,0,0.25);
-    z-index:9999;
-    transition:0.3s;
-}
+<script>
+(function(){
+    var btn = document.querySelector(".menu-toggle");
+    var nav = document.getElementById("main-nav");
+    if(!btn || !nav){ return; }
+    btn.addEventListener("click", function(){
+        var open = nav.classList.toggle("open");
+        btn.setAttribute("aria-expanded", open ? "true" : "false");
+        btn.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+    });
+})();
+</script>
 
-.whatsapp-float:hover{
-    background:#1ebe5d;
-    transform:scale(1.05);
-}
-
-.whatsapp-float img{
-    width:28px;
-    height:28px;
-}
-
-.whatsapp-float span{
-    font-size:15px;
-}
-
-@media(max-width:768px){
-
-    .whatsapp-float{
-        bottom:15px;
-        right:15px;
-        padding:10px 15px;
-    }
-
-    .whatsapp-float span{
-        font-size:14px;
-    }
-
-    .whatsapp-float img{
-        width:24px;
-        height:24px;
-    }
-
-}
-
-</style>
+{% block scripts %}{% endblock %}
 
 </body>
 </html>

@@ -1,417 +1,125 @@
 {% extends "base.html" %}
+{% from "_icons.html" import icon %}
+
+{% block title %}Homeopathic Treatments in Vadodara | Homeolinks Homeopathic Clinic{% endblock %}
 
 {% block meta %}
-<meta name="description" content="Homeopathic consultations at Homeolinks, Sama Road, Vadodara, for skin, allergies, joints, women's health, digestion, stress and children's health.">
+<meta name="description" content="Homeopathic consultations at Homeolinks, Sama Road, Vadodara, for skin, allergies, joints, women's health, thyroid, digestion, stress, hair fall and children's health.">
 {% endblock %}
 
 {% block content %}
 
-
-<style>
-
-body{
-    background:#f7faf8;
-}
-
-/* HERO */
-
-.hero-section{
-    background:linear-gradient(to right,#f1f8f4,#ffffff);
-    padding:90px 20px;
-    text-align:center;
-    border-radius:0 0 40px 40px;
-}
-
-.hero-section h1{
-    color:#1b5e20;
-    font-size:52px;
-    margin-bottom:20px;
-}
-
-.hero-section p{
-    color:#555;
-    font-size:20px;
-    max-width:850px;
-    margin:auto;
-    line-height:1.9;
-}
-
-/* GENERAL SECTION */
-
-.section{
-    max-width:1200px;
-    margin:auto;
-    padding:90px 20px;
-}
-
-.section-title{
-    text-align:center;
-    margin-bottom:60px;
-}
-
-.section-title h2{
-    color:#1b5e20;
-    font-size:42px;
-    margin-bottom:18px;
-}
-
-.section-title p{
-    color:#555;
-    font-size:19px;
-    line-height:1.8;
-    max-width:850px;
-    margin:auto;
-}
-
-/* GRID */
-
-.grid{
-    display:grid;
-    grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
-    gap:28px;
-}
-
-/* PREMIUM CARDS */
-
-.card{
-    background:rgba(255,255,255,0.85);
-    backdrop-filter:blur(12px);
-    border-radius:24px;
-    padding:35px 30px;
-    text-decoration:none;
-    color:#333;
-    box-shadow:0 10px 30px rgba(0,0,0,0.08);
-    transition:0.35s;
-    border:1px solid rgba(255,255,255,0.5);
-}
-
-.card:hover{
-    transform:translateY(-10px);
-    box-shadow:0 18px 40px rgba(0,0,0,0.14);
-}
-
-.card h3{
-    color:#1b5e20;
-    margin-bottom:15px;
-    font-size:26px;
-}
-
-.card p{
-    color:#555;
-    line-height:1.8;
-    font-size:16px;
-}
-
-/* TRUST SECTION */
-
-.trust-section{
-    background:white;
-    border-radius:28px;
-    padding:60px 40px;
-    box-shadow:0 10px 30px rgba(0,0,0,0.08);
-}
-
-.trust-grid{
-    display:grid;
-    grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
-    gap:30px;
-    text-align:center;
-}
-
-.trust-box h3{
-    color:#2e7d32;
-    font-size:42px;
-    margin-bottom:10px;
-}
-
-.trust-box p{
-    color:#555;
-    font-size:18px;
-}
-
-/* CTA */
-
-.cta-section{
-    background:linear-gradient(to right,#1b5e20,#2e7d32);
-    color:white;
-    text-align:center;
-    padding:80px 30px;
-    border-radius:30px;
-}
-
-.cta-section h2{
-    font-size:42px;
-    margin-bottom:20px;
-}
-
-.cta-section p{
-    font-size:20px;
-    margin-bottom:35px;
-    line-height:1.8;
-}
-
-.cta-btn{
-    background:white;
-    color:#1b5e20;
-    padding:15px 34px;
-    border-radius:50px;
-    text-decoration:none;
-    font-weight:bold;
-    font-size:17px;
-    transition:0.3s;
-    display:inline-block;
-}
-
-.cta-btn:hover{
-    transform:translateY(-3px);
-}
-
-/* MOBILE */
-
-@media(max-width:768px){
-
-    .hero-section{
-        padding:70px 20px;
-    }
-
-    .hero-section h1{
-        font-size:36px;
-    }
-
-    .hero-section p{
-        font-size:17px;
-    }
-
-    .section{
-        padding:70px 18px;
-    }
-
-    .section-title h2{
-        font-size:32px;
-    }
-
-    .cta-section h2{
-        font-size:32px;
-    }
-
-}
-
-</style>
-
-<!-- HERO -->
-
-<section class="hero-section">
-
-    <h1>
-        Homeopathic Consultations in Vadodara
-    </h1>
-
-    <p>
-        Homeolinks Homeopathic Clinic offers individual homeopathic consultations for long-standing and everyday health concerns, alongside your other medical care.
-    </p>
-
-</section>
-
-<!-- CONDITIONS -->
-
-<section class="section">
-
-    <div class="section-title">
-
-        <h2>
-            How We Can Help
-        </h2>
-
+<section class="page-hero">
+    <div class="wrap">
+        <div class="crumbs"><a href="/">Home</a> / Treatments</div>
+        <span class="eyebrow">Treatments</span>
+        <h1>Homeopathic consultations in Vadodara</h1>
         <p>
-            Consultations for skin, allergies and breathing, joints and back, women's health, digestion, stress and sleep, and children's health.
+            Individual homeopathic care at Homeolinks Homeopathic Clinic for long-standing and everyday health concerns,
+            in the clinic on Sama Road or online.
         </p>
-
     </div>
-
-    <div class="grid">
-
-        <div class="card">
-            <h3>Skin Concerns</h3>
-            <p>
-                Consultations for skin concerns such as acne, eczema, psoriasis, fungal infections and long-standing itching.
-            </p>
-        </div>
-
-        <div class="card">
-            <h3>Allergies & Breathing</h3>
-            <p>
-                Consultations for sinus and dust allergies, recurring colds and breathing complaints, alongside your existing care.
-            </p>
-        </div>
-
-        <div class="card">
-            <h3>Joints & Back</h3>
-            <p>
-                Consultations for joint and back complaints, including arthritis, neck and back pain, sciatica and frozen shoulder.
-            </p>
-        </div>
-
-        <div class="card">
-            <h3>Women's Health</h3>
-            <p>
-                Consultations for PCOS, thyroid concerns and irregular periods, alongside your gynaecologist's or physician's care.
-            </p>
-        </div>
-
-        <div class="card">
-            <h3>Digestion</h3>
-            <p>
-                Consultations for acidity, IBS, constipation, bloating and other stomach complaints.
-            </p>
-        </div>
-
-        <div class="card">
-            <h3>Stress & Sleep</h3>
-            <p>
-                Consultations for stress, anxiety, sleep problems and tiredness. If you're struggling, Tele-MANAS is free on 14416.
-            </p>
-        </div>
-
-    </div>
-
 </section>
 
-<!-- ARTICLES -->
-
 <section class="section">
-
-    <div class="section-title">
-
-        <h2>
-            Health Guides
-        </h2>
-
-        <p>
-            General information about common health concerns and how a homeopathic consultation works.
-        </p>
-
-    </div>
-
-    <div class="grid">
-
-        <a href="/blog/acne-blog" class="card">
-            <h3>Acne: What to Know</h3>
-            <p>Acne, pimples, oily skin and long-standing skin eruptions.</p>
-        </a>
-
-        <a href="/blog/pcos-blog" class="card">
-            <h3>PCOS: What to Know</h3>
-            <p>Understanding PCOS, hormonal imbalance, menstrual irregularities, and homeopathic management.</p>
-        </a>
-
-        <a href="/blog/thyroid-blog" class="card">
-            <h3>Thyroid: What to Know</h3>
-            <p>Information about hypothyroidism, hyperthyroidism, metabolism, and thyroid wellness.</p>
-        </a>
-
-        <a href="/blog/hairfall-blog" class="card">
-            <h3>Hair Fall: What to Know</h3>
-            <p>Hair thinning, dandruff, alopecia, scalp health, and homeopathic hair wellness.</p>
-        </a>
-
-        <a href="/blog/eczema-blog" class="card">
-            <h3>Eczema: What to Know</h3>
-            <p>Chronic eczema, skin allergies, dermatitis, itching, and individualized care.</p>
-        </a>
-
-        <a href="/blog/allergy-blog" class="card">
-            <h3>Allergy & Sinus: What to Know</h3>
-            <p>Dust allergy, sinus allergy, sneezing, allergic rhinitis, and respiratory sensitivity.</p>
-        </a>
-
-        <a href="/blog/asthma-blog" class="card">
-            <h3>Asthma: What to Know</h3>
-            <p>Asthma, wheezing, breathing difficulty and respiratory allergies.</p>
-        </a>
-
-        <a href="/blog/anxiety-blog" class="card">
-            <h3>Stress & Anxiety</h3>
-            <p>Emotional wellness, stress management, sleep issues, and holistic mental well-being.</p>
-        </a>
-
-        <a href="/blog/acidity-blog" class="card">
-            <h3>Acidity: What to Know</h3>
-            <p>Digestive balance for acidity, IBS, gastritis, constipation, and bloating.</p>
-        </a>
-
-        <a href="/blog/periods-blog" class="card">
-            <h3>Irregular Periods: What to Know</h3>
-            <p>Menstrual health, hormonal balance, painful periods, and PMS support.</p>
-        </a>
-
-        <a href="/blog/arthritis-blog" class="card">
-            <h3>Joint Pain: What to Know</h3>
-            <p>Arthritis, cervical pain, sciatica, stiffness, and chronic musculoskeletal care.</p>
-        </a>
-
-        <a href="/blog/children-blog" class="card">
-            <h3>Homeopathy for Children</h3>
-            <p>Child immunity, allergies, recurrent infections, digestion, and holistic child wellness.</p>
-        </a>
-
-    </div>
-
-</section>
-
-<!-- TRUST -->
-
-<section class="section">
-
-    <div class="trust-section">
-
-        <div class="trust-grid">
-
-            <div class="trust-box">
-                <h3>20+</h3>
-                <p>Years of Clinical Experience</p>
-            </div>
-
-            <div class="trust-box">
-                <h3>2002</h3>
-                <p>Serving Vadodara Since</p>
-            </div>
-
-            <div class="trust-box">
-                <h3>Holistic</h3>
-                <p>Individualized Constitutional Treatment</p>
-            </div>
-
-            <div class="trust-box">
-                <h3>Trusted</h3>
-                <p>Compassionate Patient-Centered Care</p>
-            </div>
-
+    <div class="wrap">
+        <div class="section-head">
+            <span class="eyebrow">Areas of care</span>
+            <h2>How we can help</h2>
+            <p>Consultations for skin, allergies and breathing, joints and back, women's health, digestion, stress and sleep, and children's health.</p>
         </div>
 
+        <div class="care-grid">
+            <a href="/blog/acne-blog" class="care-card">
+                <span class="icon">{{ icon('skin') }}</span>
+                <h3>Skin concerns</h3>
+                <p>Acne, eczema, psoriasis, fungal infections and long-standing itching.</p>
+                <span class="more">Read the guide</span>
+            </a>
+            <a href="/blog/allergy-blog" class="care-card">
+                <span class="icon">{{ icon('breath') }}</span>
+                <h3>Allergies and breathing</h3>
+                <p>Sinus and dust allergies, recurring colds, asthma and breathing complaints.</p>
+                <span class="more">Read the guide</span>
+            </a>
+            <a href="/blog/arthritis-blog" class="care-card">
+                <span class="icon">{{ icon('joint') }}</span>
+                <h3>Joints and back</h3>
+                <p>Arthritis, neck and back pain, sciatica and frozen shoulder.</p>
+                <span class="more">Read the guide</span>
+            </a>
+            <a href="/blog/pcos-blog" class="care-card">
+                <span class="icon">{{ icon('flower') }}</span>
+                <h3>Women's health</h3>
+                <p>PCOS, thyroid concerns, irregular periods and hormonal health.</p>
+                <span class="more">Read the guide</span>
+            </a>
+            <a href="/blog/acidity-blog" class="care-card">
+                <span class="icon">{{ icon('digest') }}</span>
+                <h3>Digestion</h3>
+                <p>Acidity, IBS, constipation, bloating and other stomach complaints.</p>
+                <span class="more">Read the guide</span>
+            </a>
+            <a href="/blog/anxiety-blog" class="care-card">
+                <span class="icon">{{ icon('moon') }}</span>
+                <h3>Stress and sleep</h3>
+                <p>Stress, anxiety, sleep problems and tiredness. Tele-MANAS, the free national helpline, is also there for you on 14416.</p>
+                <span class="more">Read the guide</span>
+            </a>
+            <a href="/blog/hairfall-blog" class="care-card">
+                <span class="icon">{{ icon('hair') }}</span>
+                <h3>Hair and scalp</h3>
+                <p>Hair fall, thinning, dandruff and scalp conditions.</p>
+                <span class="more">Read the guide</span>
+            </a>
+            <a href="/blog/children-blog" class="care-card">
+                <span class="icon">{{ icon('child') }}</span>
+                <h3>Children's health</h3>
+                <p>Recurring infections, allergies, digestion and immunity in children.</p>
+                <span class="more">Read the guide</span>
+            </a>
+        </div>
     </div>
-
 </section>
 
-<!-- CTA -->
+<section class="section section-alt" id="guides">
+    <div class="wrap">
+        <div class="section-head">
+            <span class="eyebrow">Health guides</span>
+            <h2>Read before your visit</h2>
+            <p>General information about common health concerns and how a homeopathic consultation works.</p>
+        </div>
+
+        <div class="guide-grid">
+            <a href="/blog/acne-blog" class="guide-link"><strong>Acne, eczema and psoriasis</strong><span>Acne, pimples, oily skin and long-standing skin eruptions.</span></a>
+            <a href="/blog/eczema-blog" class="guide-link"><strong>Eczema and skin allergies</strong><span>Chronic eczema, dermatitis, itching and individual care.</span></a>
+            <a href="/blog/allergy-blog" class="guide-link"><strong>Allergies and sinus</strong><span>Dust and sinus allergy, sneezing and allergic rhinitis.</span></a>
+            <a href="/blog/asthma-blog" class="guide-link"><strong>Asthma</strong><span>Wheezing, breathlessness and respiratory allergies.</span></a>
+            <a href="/blog/pcos-blog" class="guide-link"><strong>PCOS and hormonal health</strong><span>Hormonal imbalance, irregular cycles and homeopathic care.</span></a>
+            <a href="/blog/thyroid-blog" class="guide-link"><strong>Thyroid</strong><span>Hypothyroidism, hyperthyroidism and metabolism.</span></a>
+            <a href="/blog/periods-blog" class="guide-link"><strong>Irregular periods</strong><span>Menstrual health, painful periods and PMS.</span></a>
+            <a href="/blog/hairfall-blog" class="guide-link"><strong>Hair fall</strong><span>Thinning, dandruff, alopecia and scalp health.</span></a>
+            <a href="/blog/arthritis-blog" class="guide-link"><strong>Joint pain and arthritis</strong><span>Arthritis, cervical pain, sciatica and stiffness.</span></a>
+            <a href="/blog/acidity-blog" class="guide-link"><strong>Acidity and digestion</strong><span>Acidity, IBS, gastritis, constipation and bloating.</span></a>
+            <a href="/blog/anxiety-blog" class="guide-link"><strong>Stress and anxiety</strong><span>Emotional wellbeing, stress and sleep.</span></a>
+            <a href="/blog/children-blog" class="guide-link"><strong>Homeopathy for children</strong><span>Immunity, allergies, recurrent infections and digestion.</span></a>
+        </div>
+    </div>
+</section>
 
 <section class="section">
-
-    <div class="cta-section">
-
-        <h2>
-            Book a Consultation
-        </h2>
-
-        <p>
-            See Dr. Kartik Aswani at Homeolinks, Sama Road, in the clinic or online. First consultation: ₹500.
-        </p>
-
-        <a href="/book" class="cta-btn">
-            Book Appointment
-        </a>
-
+    <div class="wrap">
+        <div class="cta-band">
+            <div>
+                <h2>Book a consultation</h2>
+                <p>See Dr. Kartik Aswani at Homeolinks, Sama Road, in the clinic or online. First consultation ₹500.</p>
+            </div>
+            <div class="cta-actions">
+                <a href="/book" class="btn btn-light">Book an appointment</a>
+                <a href="tel:+919426338277" class="btn btn-outline-light">Call the clinic</a>
+            </div>
+        </div>
     </div>
-
 </section>
 
 {% endblock %}
