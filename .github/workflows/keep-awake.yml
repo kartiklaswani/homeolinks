@@ -1,0 +1,43 @@
+# Keeps the site awake on Render's free plan.
+#
+# Render puts a free web service to sleep after 15 minutes with no visitors,
+# and the next visitor then waits on a loading screen while it starts again.
+# This job opens a tiny page on the site every 10 minutes so it never sleeps.
+#
+# Good to know:
+# - GitHub can start scheduled jobs late, sometimes by 15 minutes or more,
+#   so the site may still fall asleep now and then.
+# - GitHub turns off scheduled jobs in a public repo after 60 days with no
+#   new commits. If that happens, open the Actions tab and press
+#   "Enable workflow" on "Keep site awake".
+# - You can also run it by hand from the Actions tab ("Run workflow").
+
+name: Keep site awake
+
+on:
+  schedule:
+    - cron: "*/10 * * * *"
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: keep-awake
+  cancel-in-progress: false
+
+jobs:
+  ping:
+    if: github.repository == 'kartiklaswani/homeolinks'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Open the site
+        run: |
+          # A sleeping site can take about a minute to start, so allow
+          # 90 seconds per try and up to 3 more tries before giving up.
+          curl --silent --show-error --fail --location \
+            --max-time 90 \
+            --retry 3 --retry-delay 15 --retry-all-errors \
+            --output /dev/null \
+            --write-out "HTTP %{http_code} in %{time_total}s\n" \
+            "https://www.homeolinks.in/healthz"
