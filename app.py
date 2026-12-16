@@ -791,6 +791,13 @@ Homeolinks Clinic
 
     return redirect(whatsapp_url)
 
+@app.route('/healthz')
+def healthz():
+    # A tiny page for the keep-awake job in .github/workflows/keep-awake.yml.
+    # It reads nothing from the Google Sheet or the database.
+    return "ok", 200, {'Content-Type': 'text/plain', 'Cache-Control': 'no-store'}
+
+
 @app.route('/robots.txt')
 def robots():
     return """
