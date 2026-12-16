@@ -30,7 +30,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400&family=Inter:wght@400;500;600&display=swap">
-    <link rel="stylesheet" href="{{ url_for('static', filename='css/site.css') }}?v=4">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/site.css') }}?v=5">
 
     {# The clinic's details for Google: name, address, phone, hours and map. #}
     <script type="application/ld+json">
@@ -104,6 +104,10 @@
         <span class="topbar-right">
             <a href="tel:+919426338277">+91 94263 38277</a>
             <a href="tel:+919313575730">+91 93135 75730</a>
+            <span class="topbar-social">
+                <a href="https://www.instagram.com/homeolinks/" target="_blank" rel="noopener" aria-label="Homeolinks on Instagram">{{ instagram() }}</a>
+                <a href="https://www.facebook.com/homeolinksclinic/" target="_blank" rel="noopener" aria-label="Homeolinks on Facebook">{{ facebook() }}</a>
+            </span>
         </span>
     </div>
 </div>
@@ -126,6 +130,10 @@
             {% for href, label in nav %}
             <a href="{{ href }}"{% if request.path == href %} aria-current="page"{% endif %}>{{ label }}</a>
             {% endfor %}
+            <span class="nav-social">
+                <a href="https://www.instagram.com/homeolinks/" target="_blank" rel="noopener">{{ instagram() }}Instagram</a>
+                <a href="https://www.facebook.com/homeolinksclinic/" target="_blank" rel="noopener">{{ facebook() }}Facebook</a>
+            </span>
             <a href="/book" class="nav-book">Book Appointment</a>
             <a href="/book" class="btn btn-primary header-cta">Book Appointment</a>
         </nav>
@@ -148,8 +156,8 @@
                 <p>Classical homeopathy on Sama Road, Vadodara, since 2002.</p>
                 <p>Dr. Kartik Aswani, BHMS<br>Reg. no. G-4643, Gujarat</p>
                 <div class="socials">
-                    <a href="https://www.instagram.com/homeolinks/" target="_blank" rel="noopener" aria-label="Homeolinks on Instagram">{{ instagram() }}</a>
-                    <a href="https://www.facebook.com/homeolinksclinic/" target="_blank" rel="noopener" aria-label="Homeolinks on Facebook">{{ facebook() }}</a>
+                    <a href="https://www.instagram.com/homeolinks/" target="_blank" rel="noopener">{{ instagram() }}<span>Instagram</span></a>
+                    <a href="https://www.facebook.com/homeolinksclinic/" target="_blank" rel="noopener">{{ facebook() }}<span>Facebook</span></a>
                 </div>
             </div>
 
