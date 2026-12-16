@@ -571,3 +571,19 @@ a.care-card:hover{ border-color:rgba(176,138,78,.6); box-shadow:var(--shadow); t
 
 /* Admin and login pages keep their own simple styles; this gives them room. */
 .admin-page main{ padding:28px 20px 64px; max-width:1180px; margin:0 auto; }
+
+/* ---------- End of each health guide ---------- */
+
+.guide-byline{ font-size:14.5px; color:var(--muted) !important; margin:-14px 0 28px; }
+.guide-visit{
+    margin-top:56px; background:#fff; border:1px solid var(--line);
+    border-radius:var(--radius-lg); padding:34px 30px;
+}
+.guide-visit h2, .guide-related h2{ margin-top:0; }
+.blog-container .guide-visit-facts li{ display:flex; gap:12px; padding-left:0; font-size:16px; }
+.blog-container .guide-visit-facts li::before{ display:none; }
+.guide-visit-facts svg{ width:20px; height:20px; color:var(--gold); flex:none; margin-top:5px; }
+.guide-visit-more{ margin:8px 0 0; font-weight:600; font-size:15.5px; }
+.guide-related{ margin-top:44px; }
+.guide-related .guide-link{ font-size:15px; line-height:1.6; }
+@media (max-width:600px){ .guide-visit{ padding:26px 20px; } }

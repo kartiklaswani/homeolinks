@@ -195,13 +195,43 @@ OLD_BLOG_PAGES = {
 }
 
 
+# Each health guide's short name, and three related guides linked at the
+# end of it, so readers (and search engines) can move between topics.
+GUIDES = {
+    "acne-blog": ("Acne, eczema and psoriasis", ["eczema-blog", "hairfall-blog", "allergy-blog"]),
+    "eczema-blog": ("Eczema and skin allergies", ["acne-blog", "allergy-blog", "children-blog"]),
+    "allergy-blog": ("Allergies and sinus", ["asthma-blog", "eczema-blog", "children-blog"]),
+    "asthma-blog": ("Asthma", ["allergy-blog", "children-blog", "anxiety-blog"]),
+    "pcos-blog": ("PCOS and hormonal health", ["thyroid-blog", "periods-blog", "hairfall-blog"]),
+    "thyroid-blog": ("Thyroid", ["pcos-blog", "hairfall-blog", "periods-blog"]),
+    "periods-blog": ("Irregular periods", ["pcos-blog", "thyroid-blog", "anxiety-blog"]),
+    "hairfall-blog": ("Hair fall", ["thyroid-blog", "pcos-blog", "acne-blog"]),
+    "arthritis-blog": ("Joint pain and arthritis", ["thyroid-blog", "anxiety-blog", "acidity-blog"]),
+    "acidity-blog": ("Acidity and digestion", ["anxiety-blog", "allergy-blog", "children-blog"]),
+    "anxiety-blog": ("Stress and anxiety", ["acidity-blog", "periods-blog", "hairfall-blog"]),
+    "children-blog": ("Homeopathy for children", ["allergy-blog", "asthma-blog", "eczema-blog"]),
+}
+
+
 @app.route('/blog/<post>')
 def blog(post):
     if post in OLD_BLOG_PAGES:
         return redirect('/blog/' + OLD_BLOG_PAGES[post], code=301)
     if post not in BLOG_PAGES:
         abort(404)
-    return render_template(post + ".html")
+    name, related = GUIDES[post]
+    return render_template(
+        post + ".html",
+        guide_name=name,
+        related_guides=[("/blog/" + slug, GUIDES[slug][0]) for slug in related]
+    )
+
+
+@app.route('/homeopathy-sama-road-vadodara')
+def local_page():
+    return render_template('vadodara.html', guides=[
+        ("/blog/" + slug, GUIDES[slug][0]) for slug in GUIDES
+    ])
 
 
 @app.errorhandler(404)
@@ -423,9 +453,30 @@ app.add_template_filter(nice_date, 'nice_date')
 app.add_template_filter(nice_time, 'nice_time')
 
 
+# Page names for the breadcrumb trail that Google can show in results.
+PAGE_NAMES = {
+    "/about": "About",
+    "/services": "Treatments",
+    "/faq": "FAQ",
+    "/contact": "Contact",
+    "/book": "Book an appointment",
+    "/homeopathy-sama-road-vadodara": "Homeopathy near Sama Road, Vadodara",
+}
+
+
+def breadcrumbs():
+    path = request.path
+    if path in PAGE_NAMES:
+        return [("/", "Home"), (path, PAGE_NAMES[path])]
+    post = path[len("/blog/"):] if path.startswith("/blog/") else ""
+    if post in GUIDES:
+        return [("/", "Home"), ("/services", "Treatments"), (path, GUIDES[post][0])]
+    return []
+
+
 @app.context_processor
 def page_globals():
-    return {"now_year": now_ist().year}
+    return {"now_year": now_ist().year, "breadcrumbs": breadcrumbs}
 
 
 # The clinic's place on Google Maps, from its Google Business Profile.
@@ -855,7 +906,8 @@ Sitemap: https://www.homeolinks.in/sitemap.xml
 
 
 # Public pages listed for search engines.
-SITEMAP_PAGES = ["/", "/book", "/about", "/services", "/faq", "/contact"] + [
+SITEMAP_PAGES = ["/", "/homeopathy-sama-road-vadodara", "/book", "/about",
+                 "/services", "/faq", "/contact"] + [
     "/blog/" + page for page in sorted(BLOG_PAGES)
 ]
 

@@ -30,7 +30,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400&family=Inter:wght@400;500;600&display=swap">
-    <link rel="stylesheet" href="{{ url_for('static', filename='css/site.css') }}?v=5">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/site.css') }}?v=6">
 
     {# The clinic's details for Google: name, address, phone, hours and map. #}
     <script type="application/ld+json">
@@ -39,6 +39,7 @@
         "@type": "MedicalClinic",
         "@id": "{{ site_url }}/#clinic",
         "name": "Homeolinks Homeopathic Clinic",
+        "alternateName": "Homeolinks Clinic",
         "url": "{{ site_url }}/",
         "logo": "{{ site_url }}/static/images/logo.png",
         "image": "{{ site_url }}/static/images/og-image.jpg",
@@ -60,6 +61,11 @@
             "longitude": 73.1923481
         },
         "hasMap": "https://maps.google.com/?cid=3642976347106602163",
+        "areaServed": {"@type": "City", "name": "Vadodara"},
+        "availableService": [
+            {"@type": "MedicalTherapy", "name": "Homeopathic consultation in the clinic"},
+            {"@type": "MedicalTherapy", "name": "Online homeopathic consultation"}
+        ],
         "openingHoursSpecification": [
             {
                 "@type": "OpeningHoursSpecification",
@@ -90,6 +96,22 @@
         ]
     }
     </script>
+
+    {%- set trail = breadcrumbs() %}
+    {% if trail %}
+    {# The page's place in the site, which Google can show under the result. #}
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+            {% for href, name in trail %}
+            {"@type": "ListItem", "position": {{ loop.index }}, "name": {{ name|tojson }}, "item": "{{ site_url }}{{ href }}"}{{ "," if not loop.last }}
+            {% endfor %}
+        ]
+    }
+    </script>
+    {% endif %}
 
     {% block head %}{% endblock %}
 </head>
@@ -165,6 +187,7 @@
                 <h2>Visit</h2>
                 <p>FF-9, Amar Complex, Sama Road,<br>near Navrachana School Circle,<br>Vadodara, Gujarat 390008</p>
                 <p><a href="https://maps.google.com/?cid=3642976347106602163" target="_blank" rel="noopener">Get directions</a></p>
+                <p><a href="/homeopathy-sama-road-vadodara">Homeopathy near Sama Road</a></p>
             </div>
 
             <div>
