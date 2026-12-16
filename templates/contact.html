@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-{% from "_icons.html" import icon, whatsapp %}
+{% from "_icons.html" import icon, whatsapp, instagram, facebook %}
 
 {% block title %}Contact and Timings | Homeolinks Clinic, Sama Road, Vadodara{% endblock %}
 
@@ -42,6 +42,14 @@
                 </table>
                 <p style="margin-top:14px;">Doctor: Dr. Kartik Aswani, BHMS</p>
             </div>
+            <div class="info-card">
+                <h3>{{ instagram() }}Follow us</h3>
+                <p>Health tips and clinic updates from Homeolinks.</p>
+                <div class="social-buttons">
+                    <a class="btn btn-ghost" href="https://www.instagram.com/homeolinks/" target="_blank" rel="noopener">{{ instagram() }}Instagram</a>
+                    <a class="btn btn-ghost" href="https://www.facebook.com/homeolinksclinic/" target="_blank" rel="noopener">{{ facebook() }}Facebook</a>
+                </div>
+            </div>
         </div>
     </div>
 </section>
@@ -65,7 +73,7 @@
         <div class="cta-band">
             <div>
                 <h2>Book your appointment</h2>
-                <p>See Dr. Kartik Aswani at Homeolinks, Sama Road, in the clinic or online. First consultation ₹500.</p>
+                <p>See Dr. Kartik Aswani at Homeolinks, Sama Road, in the clinic or online.</p>
             </div>
             <div class="cta-actions">
                 <a href="/book" class="btn btn-light">Book an appointment</a>
