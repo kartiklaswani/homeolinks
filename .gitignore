@@ -1,3 +1,9 @@
 *.json
 __pycache__/
 appointments.db
+
+# Secrets live in Render's Environment settings, never in the repo.
+.env
+.env.*
+*.pem
+*.key
