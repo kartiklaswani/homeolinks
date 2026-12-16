@@ -1,267 +1,77 @@
 {% extends "base.html" %}
+{% from "_icons.html" import icon, whatsapp %}
+
+{% block title %}Contact and Timings | Homeolinks Clinic, Sama Road, Vadodara{% endblock %}
 
 {% block meta %}
-<meta name="description" content="Homeolinks, FF-9 Amar Complex, Sama Road, Vadodara. Mon to Sat, 10 to 1 and 5:30 to 8:30. Call 94263 38277 or 93135 75730.">
+<meta name="description" content="Homeolinks Homeopathic Clinic, FF-9 Amar Complex, Sama Road, Vadodara 390008. Open Mon to Sat, 10 am to 1 pm and 5:30 to 8:30 pm. Call 94263 38277 or 93135 75730.">
 {% endblock %}
 
 {% block content %}
 
-<style>
-
-.contact-container{
-    max-width:1100px;
-    margin:auto;
-    padding:40px 20px;
-}
-
-.hero-section{
-    background:linear-gradient(to right, #f1f8f4, #ffffff);
-    padding:60px 40px;
-    border-radius:18px;
-    margin-bottom:40px;
-    box-shadow:0 4px 18px rgba(0,0,0,0.08);
-    text-align:center;
-}
-
-.hero-section h1{
-    color:#1b5e20;
-    font-size:42px;
-    margin-bottom:20px;
-}
-
-.hero-section p{
-    color:#444;
-    font-size:18px;
-    line-height:1.9;
-    max-width:850px;
-    margin:auto;
-}
-
-.contact-grid{
-    display:grid;
-    grid-template-columns:1fr 1fr;
-    gap:30px;
-    margin-bottom:40px;
-}
-
-.contact-card{
-    background:white;
-    padding:35px;
-    border-radius:16px;
-    box-shadow:0 3px 14px rgba(0,0,0,0.08);
-}
-
-.contact-card h2{
-    color:#2e7d32;
-    margin-bottom:20px;
-    font-size:28px;
-}
-
-.contact-card p{
-    color:#444;
-    line-height:1.9;
-    font-size:17px;
-    margin-bottom:15px;
-}
-
-.contact-card strong{
-    color:#1b5e20;
-}
-
-.contact-card a{
-    color:#2e7d32;
-    text-decoration:none;
-    font-weight:bold;
-}
-
-.map-section{
-    background:white;
-    padding:35px;
-    border-radius:16px;
-    box-shadow:0 3px 14px rgba(0,0,0,0.08);
-    margin-bottom:40px;
-}
-
-.map-section h2{
-    color:#2e7d32;
-    margin-bottom:20px;
-    font-size:30px;
-}
-
-.map-container{
-    overflow:hidden;
-    border-radius:14px;
-}
-
-.cta-section{
-    background:#e8f5e9;
-    text-align:center;
-    padding:50px 30px;
-    border-radius:18px;
-    box-shadow:0 4px 18px rgba(0,0,0,0.08);
-}
-
-.cta-section h2{
-    color:#1b5e20;
-    margin-bottom:15px;
-    font-size:34px;
-}
-
-.cta-section p{
-    color:#444;
-    font-size:18px;
-    margin-bottom:25px;
-}
-
-.cta-btn{
-    display:inline-block;
-    background:#2e7d32;
-    color:white;
-    padding:14px 28px;
-    border-radius:10px;
-    text-decoration:none;
-    font-weight:bold;
-    font-size:17px;
-    transition:0.3s;
-}
-
-.cta-btn:hover{
-    background:#1b5e20;
-}
-
-@media(max-width:768px){
-
-    .contact-grid{
-        grid-template-columns:1fr;
-    }
-
-    .hero-section{
-        padding:40px 25px;
-    }
-
-    .hero-section h1{
-        font-size:32px;
-    }
-
-    .contact-card{
-        padding:25px;
-    }
-
-}
-
-</style>
-
-<div class="contact-container">
-
-    <div class="hero-section">
-
-        <h1>
-            Contact Homeolinks Homeopathic Clinic in Vadodara
-        </h1>
-
-        <p>
-            Get in touch with Homeolinks Homeopathic Clinic for a homeopathic consultation in Vadodara. We offer both in-clinic and online consultations.
-        </p>
-
+<section class="page-hero">
+    <div class="wrap">
+        <div class="crumbs"><a href="/">Home</a> / Contact</div>
+        <span class="eyebrow">Contact</span>
+        <h1>Contact Homeolinks Homeopathic Clinic, Vadodara</h1>
+        <p>Visit us on Sama Road, call, or message us on WhatsApp. In-clinic and online consultations are available.</p>
     </div>
+</section>
 
-    <div class="contact-grid">
-
-        <div class="contact-card">
-
-            <h2>
-                Clinic Contact Details
-            </h2>
-
-            <p>
-                <strong>Clinic Name:</strong><br>
-                Homeolinks Homeopathic Clinic
-            </p>
-
-            <p>
-                <strong>Doctor:</strong><br>
-                Dr. Kartik Aswani
-            </p>
-
-            <p>
-                <strong>Address:</strong><br>
-                FF-9, Amar Complex,<br>
-                Sama Road, Near Navrachana School Circle,<br>
-                Vadodara, Gujarat 390008, India
-            </p>
-
+<section class="section">
+    <div class="wrap">
+        <div class="visit" style="grid-template-columns:repeat(auto-fit,minmax(260px,1fr));">
+            <div class="info-card">
+                <h3>{{ icon('pin') }}Address</h3>
+                <p>Homeolinks Homeopathic Clinic<br>FF-9, Amar Complex, Sama Road,<br>near Navrachana School Circle,<br>Vadodara, Gujarat 390008, India</p>
+                <p style="margin-top:14px;"><a href="https://maps.google.com/?cid=3642976347106602163" target="_blank" rel="noopener">Get directions</a></p>
+            </div>
+            <div class="info-card">
+                <h3>{{ icon('phone') }}Call or WhatsApp</h3>
+                <p><a href="tel:+919426338277">+91 94263 38277</a></p>
+                <p><a href="tel:+919313575730">+91 93135 75730</a></p>
+                <p><a href="https://wa.me/919313575730?text=Hello%20Doctor%20Kartik,%20I%20would%20like%20to%20know%20more%20about%20homeopathic%20treatment." target="_blank" rel="noopener">Message us on WhatsApp</a></p>
+                <p style="margin-top:14px;"><a href="mailto:homeolinks@gmail.com">homeolinks@gmail.com</a></p>
+            </div>
+            <div class="info-card">
+                <h3>{{ icon('clock') }}Timings</h3>
+                <table class="hours">
+                    <tr><td>Mon to Sat</td><td>10:00 am to 1:00 pm</td></tr>
+                    <tr><td></td><td>5:30 pm to 8:30 pm</td></tr>
+                    <tr><td>Sunday</td><td>Closed</td></tr>
+                </table>
+                <p style="margin-top:14px;">Doctor: Dr. Kartik Aswani, BHMS</p>
+            </div>
         </div>
+    </div>
+</section>
 
-        <div class="contact-card">
-
-            <h2>
-                Appointment & Consultation
-            </h2>
-
-            <p>
-                <strong>Phone:</strong><br>
-                <a href="tel:+919426338277">
-                    +91 94263 38277
-                </a><br>
-                <a href="tel:+919313575730">
-                    +91 93135 75730
-                </a>
-            </p>
-
-            <p>
-                <strong>Email:</strong><br>
-                <a href="mailto:homeolinks@gmail.com">
-                    homeolinks@gmail.com
-                </a>
-            </p>
-
-            <p>
-                <strong>Clinic Timings:</strong><br>
-                Monday to Saturday<br>
-                10:00 AM – 1:00 PM<br>
-                5:30 PM – 8:30 PM
-            </p>
-
-            <p>
-                <strong>Consultation Mode:</strong><br>
-                In-Clinic & Online Consultation Available
-            </p>
-
+<section class="section section-alt" style="padding-top:72px;">
+    <div class="wrap">
+        <div class="section-head" style="margin-bottom:32px;">
+            <span class="eyebrow">Find us</span>
+            <h2>Clinic location</h2>
         </div>
-
-    </div>
-
-    <div class="map-section">
-
-        <h2>
-            Find Us on Map
-        </h2>
-
-        <div class="map-container">
-            
-            <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3690.389979398466!2d73.19234809999999!3d22.3388991!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x395fcf2f6aecd551%3A0x328e73afb6706cb3!2sDr%20Aswani%20kartik%2C%20Homeolinks%20homeopathic%20clinic!5e0!3m2!1sen!2sin!4v1787502372630!5m2!1sen!2sin" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
-
-            
+        <div class="map-frame">
+            <iframe title="Homeolinks Homeopathic Clinic on Google Maps"
+                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3690.389979398466!2d73.19234809999999!3d22.3388991!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x395fcf2f6aecd551%3A0x328e73afb6706cb3!2sDr%20Aswani%20kartik%2C%20Homeolinks%20homeopathic%20clinic!5e0!3m2!1sen!2sin!4v1787502372630!5m2!1sen!2sin"
+                loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
         </div>
-
     </div>
+</section>
 
-    <div class="cta-section">
-
-        <h2>
-            Book Your Appointment Today
-        </h2>
-
-        <p>
-            See Dr. Kartik Aswani at Homeolinks, Sama Road, in the clinic or online. First consultation: ₹500.
-        </p>
-
-        <a href="/book" class="cta-btn">
-            Book Appointment
-        </a>
-
+<section class="section">
+    <div class="wrap">
+        <div class="cta-band">
+            <div>
+                <h2>Book your appointment</h2>
+                <p>See Dr. Kartik Aswani at Homeolinks, Sama Road, in the clinic or online. First consultation ₹500.</p>
+            </div>
+            <div class="cta-actions">
+                <a href="/book" class="btn btn-light">Book an appointment</a>
+            </div>
+        </div>
     </div>
-
-</div>
+</section>
 
 {% endblock %}

@@ -1,5 +1,10 @@
 {% extends "base.html" %}
 
+{% block title %}Book by Phone | Homeolinks{% endblock %}
+{% block robots %}<meta name="robots" content="noindex, nofollow">{% endblock %}
+{% block body_class %}no-mobile-bar admin-page{% endblock %}
+{% block actions %}{% endblock %}
+
 {% block content %}
 
 <style>
@@ -27,15 +32,15 @@
     margin-bottom:20px;
 }
 
-label{
+.admin-book label{
     display:block;
     margin-bottom:8px;
     font-weight:600;
     color:#333;
 }
 
-input,
-textarea{
+.admin-book input,
+.admin-book textarea{
     width:100%;
     padding:12px;
     border:1px solid #ccc;
@@ -81,7 +86,7 @@ textarea{
     margin-bottom:20px;
 }
 
-button{
+.admin-book button{
     width:100%;
     background:#2e7d32;
     color:white;
@@ -93,7 +98,7 @@ button{
     cursor:pointer;
 }
 
-button:disabled{
+.admin-book button:disabled{
     opacity:0.7;
     cursor:default;
 }

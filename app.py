@@ -50,6 +50,11 @@ app = Flask(__name__)
 # restart.
 app.secret_key = os.environ.get("SECRET_KEY") or os.urandom(32)
 
+# Let browsers keep images and styles for a week, so pages open faster on a
+# second visit. The stylesheet link carries a version number (?v=) that is
+# raised whenever site.css changes, so a change still shows at once.
+app.config['SEND_FILE_MAX_AGE_DEFAULT'] = 7 * 24 * 60 * 60
+
 # The admin login is set in Render's Environment settings, not in the code.
 ADMIN_USERNAME = os.environ.get("ADMIN_USERNAME", "")
 ADMIN_PASSWORD = os.environ.get("ADMIN_PASSWORD", "")
@@ -179,15 +184,29 @@ BLOG_PAGES = {
     "acidity-blog", "acne-blog", "allergy-blog", "anxiety-blog",
     "arthritis-blog", "asthma-blog", "children-blog", "eczema-blog",
     "hairfall-blog", "pcos-blog", "periods-blog", "thyroid-blog",
-    "acne", "pcos", "thyroid",
+}
+
+# Three short pages repeated what the full guides say. Their old addresses
+# now lead to the full guide, so search engines see one page per topic.
+OLD_BLOG_PAGES = {
+    "acne": "acne-blog",
+    "pcos": "pcos-blog",
+    "thyroid": "thyroid-blog",
 }
 
 
 @app.route('/blog/<post>')
 def blog(post):
+    if post in OLD_BLOG_PAGES:
+        return redirect('/blog/' + OLD_BLOG_PAGES[post], code=301)
     if post not in BLOG_PAGES:
         abort(404)
     return render_template(post + ".html")
+
+
+@app.errorhandler(404)
+def page_not_found(e):
+    return render_template('404.html'), 404
 
 
 # ---------------- BOOKING HELPERS ----------------
@@ -396,6 +415,17 @@ def nice_time(time):
         return datetime.strptime(time, "%H:%M").strftime("%I:%M %p").lstrip("0")
     except ValueError:
         return time
+
+
+# Pages show dates and times the same way as the WhatsApp messages,
+# for example "Thursday, 17 December 2026" and "10:30 AM".
+app.add_template_filter(nice_date, 'nice_date')
+app.add_template_filter(nice_time, 'nice_time')
+
+
+@app.context_processor
+def page_globals():
+    return {"now_year": now_ist().year}
 
 
 # The clinic's place on Google Maps, from its Google Business Profile.
@@ -808,102 +838,46 @@ def healthz():
 
 @app.route('/robots.txt')
 def robots():
-    return """
-User-agent: *
+    # Admin and booking-result pages are private and have nothing for
+    # search engines.
+    return """User-agent: *
 Allow: /
+Disallow: /admin
+Disallow: /admin-login
+Disallow: /book/confirmed
+Disallow: /test-sheet
+Disallow: /logout
+Disallow: /delete_appointment/
+Disallow: /delete_patient/
 
 Sitemap: https://www.homeolinks.in/sitemap.xml
-""", 200, {'Content-Type': 'text/plain'}
+""", 200, {'Content-Type': 'text/plain; charset=utf-8'}
+
+
+# Public pages listed for search engines.
+SITEMAP_PAGES = ["/", "/book", "/about", "/services", "/faq", "/contact"] + [
+    "/blog/" + page for page in sorted(BLOG_PAGES)
+]
 
 
 @app.route('/sitemap.xml')
 def sitemap():
 
-    sitemap_xml = """<?xml version="1.0" encoding="UTF-8"?>
-
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-
-<url>
-<loc>https://www.homeolinks.in/</loc>
-</url>
-
-<url>
-<loc>https://www.homeolinks.in/about</loc>
-</url>
-
-<url>
-<loc>https://www.homeolinks.in/services</loc>
-</url>
-
-<url>
-<loc>https://www.homeolinks.in/contact</loc>
-</url>
-
-<url>
-<loc>https://www.homeolinks.in/faq</loc>
-</url>
-
-<url>
-<loc>https://www.homeolinks.in/book</loc>
-</url>
-
-<url>
-<loc>https://www.homeolinks.in/blog/acne-blog</loc>
-</url>
-
-<url>
-<loc>https://www.homeolinks.in/blog/allergy-blog</loc>
-</url>
-
-<url>
-<loc>https://www.homeolinks.in/blog/arthritis-blog</loc>
-</url>
-
-<url>
-<loc>https://www.homeolinks.in/blog/pcos-blog</loc>
-</url>
-
-<url>
-<loc>https://www.homeolinks.in/blog/acidity-blog</loc>
-</url>
-
-<url>
-<loc>https://www.homeolinks.in/blog/anxiety-blog</loc>
-</url>
-
-<url>
-<loc>https://www.homeolinks.in/blog/children-blog</loc>
-</url>
-
-<url>
-<loc>https://www.homeolinks.in/blog/thyroid-blog</loc>
-</url>
-
-<url>
-<loc>https://www.homeolinks.in/blog/hairfall-blog</loc>
-</url>
-
-<url>
-<loc>https://www.homeolinks.in/blog/eczema-blog</loc>
-</url>
-
-<url>
-<loc>https://www.homeolinks.in/blog/asthma-blog</loc>
-</url>
-
-<url>
-<loc>https://www.homeolinks.in/blog/periods-blog</loc>
-</url>
-
-</urlset>
-"""
-
-    response = app.response_class(
-        sitemap_xml,
-        mimetype='application/xml'
+    urls = "\n".join(
+        f"  <url><loc>https://www.homeolinks.in{path}</loc></url>"
+        for path in SITEMAP_PAGES
     )
 
-    return response
+    sitemap_xml = (
+        '<?xml version="1.0" encoding="UTF-8"?>\n'
+        '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+        f"{urls}\n"
+        "</urlset>\n"
+    )
+
+    return app.response_class(sitemap_xml, mimetype='application/xml')
+
+
 @app.route('/google21c533c900d305ee.html')
 def google_verify():
     return render_template('google21c533c900d305ee.html')    

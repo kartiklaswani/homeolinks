@@ -1,65 +1,33 @@
 {% extends "base.html" %}
+{% from "_icons.html" import icon, whatsapp %}
+
+{% block title %}Appointment Booked | Homeolinks Homeopathic Clinic{% endblock %}
+{% block robots %}<meta name="robots" content="noindex, nofollow">{% endblock %}
 
 {% block content %}
 
-<style>
-.box {
-    max-width: 500px;
-    margin: auto;
-    background: white;
-    padding: 30px;
-    text-align: center;
-    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
-    border-radius: 12px;
-}
+<div class="wrap">
+    <div class="notice">
+        <div class="tick">{{ icon('check') }}</div>
+        <h1 style="font-size:2rem;">Appointment booked</h1>
+        <p>Thank you, {{ name }}. Here are your details.</p>
 
-.btn {
-    background: #2e7d32;
-    color: white;
-    padding: 12px 20px;
-    text-decoration: none;
-    display: inline-block;
-    margin-top: 15px;
-    border: none;
-    border-radius: 8px;
-    cursor: pointer;
-    font-size: 16px;
-    font-weight: bold;
-}
+        <dl>
+            <dt>Name</dt><dd>{{ name }}</dd>
+            <dt>Phone</dt><dd>{{ phone }}</dd>
+            <dt>Date</dt><dd>{{ date|nice_date }}</dd>
+            <dt>Time</dt><dd>{{ time|nice_time }}</dd>
+        </dl>
 
-.btn:hover {
-    background: #256428;
-}
-</style>
+        <p style="margin-bottom:6px;"><strong>One last step:</strong> tap below to send your booking to the clinic on WhatsApp.</p>
 
-<div class="section">
-
-    <div class="box">
-
-        <h2>Appointment Confirmed ✅</h2>
-
-        <p><strong>Name:</strong> {{ name }}</p>
-        <p><strong>Phone:</strong> {{ phone }}</p>
-        <p><strong>Date:</strong> {{ date }}</p>
-        <p><strong>Time:</strong> {{ time }}</p>
-
-        <p>Please click below to notify clinic on WhatsApp.</p>
-
-        <a
-            class="btn"
-            href="{{ whatsapp_url }}"
-            target="_blank"
-            rel="noopener"
-        >
-            Notify Clinic on WhatsApp
+        <a class="btn btn-primary" href="{{ whatsapp_url }}" target="_blank" rel="noopener"
+           style="background:#1f8a4c;">
+            {{ whatsapp() }}Notify Clinic on WhatsApp
         </a>
 
-        <br><br>
-
-        <a href="/" class="btn">Back to Home</a>
-
+        <a href="/" class="btn btn-ghost">Back to home</a>
     </div>
-
 </div>
 
 {% endblock %}
