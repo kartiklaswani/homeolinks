@@ -1,0 +1,158 @@
+{% extends "base.html" %}
+{% from "_icons.html" import icon, whatsapp %}
+
+{% block title %}Homeopathic Doctor near Sama Road, Vadodara | Homeolinks Clinic{% endblock %}
+
+{% block meta %}
+<meta name="description" content="Homeolinks Homeopathic Clinic, FF-9 Amar Complex, Sama Road, near Navrachana School Circle, Vadodara. Dr. Kartik Aswani, BHMS, since 2002. Timings, directions and booking.">
+{% endblock %}
+
+{%- set faqs = [
+    ("Where is Homeolinks Homeopathic Clinic?",
+     "The clinic is at FF-9, Amar Complex, Sama Road, near Navrachana School Circle, Vadodara, Gujarat 390008. Google Maps gives directions to the clinic."),
+    ("What are the clinic timings?",
+     "Monday to Saturday, 10:00 am to 1:00 pm and 5:30 pm to 8:30 pm. The clinic is closed on Sunday."),
+    ("Do I need an appointment?",
+     "Booking a time ahead is easiest. You can book online in a minute, or call or WhatsApp the clinic on 94263 38277 or 93135 75730."),
+    ("I live in another part of Vadodara or another city. Can I still consult?",
+     "Yes. Dr. Aswani offers online consultations as well as visits to the clinic, so you can consult from anywhere in Vadodara or from another city."),
+    ("Who will I see?",
+     "Dr. Kartik Aswani, BHMS, a homeopathic doctor registered with the Council of Homoeopathic System of Medicine, Gujarat (G-4643), who has practised in Vadodara since 2002."),
+] -%}
+
+{% block head %}
+<script type="application/ld+json">
+{
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+        {% for q, a in faqs %}
+        {"@type": "Question", "name": {{ q|tojson }}, "acceptedAnswer": {"@type": "Answer", "text": {{ a|tojson }}}}{{ "," if not loop.last }}
+        {% endfor %}
+    ]
+}
+</script>
+{% endblock %}
+
+{% block content %}
+
+<section class="page-hero">
+    <div class="wrap">
+        <div class="crumbs"><a href="/">Home</a> / Homeopathy near Sama Road</div>
+        <span class="eyebrow">Sama Road, Vadodara</span>
+        <h1>Homeopathic doctor near Sama Road, Vadodara</h1>
+        <p>
+            Homeolinks Homeopathic Clinic is on Sama Road in Vadodara, near Navrachana School Circle.
+            Dr. Kartik Aswani, BHMS, has seen patients here since 2002, in the clinic and online.
+        </p>
+        <div class="hero-actions" style="margin-top:22px;">
+            <a href="/book" class="btn btn-primary">{{ icon('calendar') }}Book an appointment</a>
+            <a href="https://maps.google.com/?cid=3642976347106602163" target="_blank" rel="noopener" class="btn btn-ghost">{{ icon('pin') }}Get directions</a>
+        </div>
+    </div>
+</section>
+
+<section class="section">
+    <div class="wrap">
+        <div class="visit" style="grid-template-columns:repeat(auto-fit,minmax(260px,1fr));">
+            <div class="info-card">
+                <h3>{{ icon('pin') }}Address</h3>
+                <p>Homeolinks Homeopathic Clinic<br>FF-9, Amar Complex, Sama Road,<br>near Navrachana School Circle,<br>Vadodara, Gujarat 390008</p>
+                <p style="margin-top:14px;"><a href="https://maps.google.com/?cid=3642976347106602163" target="_blank" rel="noopener">Open in Google Maps</a></p>
+            </div>
+            <div class="info-card">
+                <h3>{{ icon('clock') }}Timings</h3>
+                <table class="hours">
+                    <tr><td>Mon to Sat</td><td>10:00 am to 1:00 pm</td></tr>
+                    <tr><td></td><td>5:30 pm to 8:30 pm</td></tr>
+                    <tr><td>Sunday</td><td>Closed</td></tr>
+                </table>
+            </div>
+            <div class="info-card">
+                <h3>{{ icon('phone') }}Call or WhatsApp</h3>
+                <p><a href="tel:+919426338277">+91 94263 38277</a></p>
+                <p><a href="tel:+919313575730">+91 93135 75730</a></p>
+                <p><a href="https://wa.me/919313575730?text=Hello%20Doctor%20Kartik,%20I%20would%20like%20to%20know%20more%20about%20homeopathic%20treatment." target="_blank" rel="noopener">Message us on WhatsApp</a></p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="section section-alt">
+    <div class="wrap">
+        <div class="prose" style="margin:0 auto;">
+            <span class="eyebrow">Close to home</span>
+            <h2 style="margin-top:0;">A neighbourhood homeopathy clinic in north Vadodara</h2>
+            <p>
+                The clinic sits on Sama Road, a short trip for families in Sama and the nearby areas of
+                Chhani, Nizampura, Karelibaug and Harni. Morning and evening timings, six days a week, make it
+                easier to fit a visit around school and work.
+            </p>
+            <p>
+                If coming in isn't easy, you can consult Dr. Aswani online instead, from anywhere in Vadodara
+                or from another city. The consultation is just as detailed, and medicines are planned for you in the same way.
+            </p>
+
+            <h2>What happens at your first visit</h2>
+            <p>
+                Dr. Aswani takes a full history: your complaints, past health, lifestyle, sleep and stress.
+                Please bring any recent reports and a list of the medicines you take. You then receive medicines
+                chosen for you, with regular follow-ups to review how you are doing.
+            </p>
+            <p>
+                Homeopathy at Homeolinks works alongside the care you get from your other doctors.
+                <a href="/about">Read more about Dr. Aswani and the clinic</a>.
+            </p>
+        </div>
+    </div>
+</section>
+
+<section class="section">
+    <div class="wrap">
+        <div class="section-head">
+            <span class="eyebrow">Areas of care</span>
+            <h2>What patients come to us for</h2>
+            <p>Children, adults and seniors see Dr. Aswani for long-standing and everyday health concerns. Read our guides before your visit.</p>
+        </div>
+        <div class="guide-grid">
+            {% for href, name in guides %}
+            <a href="{{ href }}" class="guide-link"><strong>{{ name }}</strong><span>Homeopathic care in Vadodara</span></a>
+            {% endfor %}
+        </div>
+        <p style="margin-top:22px;"><a href="/services">See all treatments</a></p>
+    </div>
+</section>
+
+<section class="section section-sand">
+    <div class="wrap">
+        <div class="section-head">
+            <span class="eyebrow">Questions</span>
+            <h2>Visiting the clinic</h2>
+        </div>
+        <div class="faq-list">
+            {% for q, a in faqs %}
+            <details class="faq-item"{% if loop.first %} open{% endif %}>
+                <summary>{{ q }}</summary>
+                <div class="answer"><p>{{ a }}</p></div>
+            </details>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<section class="section">
+    <div class="wrap">
+        <div class="cta-band">
+            <div>
+                <h2>Book a consultation on Sama Road</h2>
+                <p>See Dr. Kartik Aswani at Homeolinks, in the clinic or online.</p>
+            </div>
+            <div class="cta-actions">
+                <a href="/book" class="btn btn-light">Book an appointment</a>
+                <a href="tel:+919426338277" class="btn btn-outline-light">Call the clinic</a>
+            </div>
+        </div>
+    </div>
+</section>
+
+{% endblock %}

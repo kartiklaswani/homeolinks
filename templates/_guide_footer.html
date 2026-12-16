@@ -1,0 +1,29 @@
+{# Shown at the end of every health guide: how to consult, the clinic's
+   details, and links to related guides. #}
+{% from "_icons.html" import icon %}
+<section class="guide-visit" aria-labelledby="guide-visit-title">
+    <h2 id="guide-visit-title">Your consultation at Homeolinks, Vadodara</h2>
+    <p>
+        At your consultation, Dr. Kartik Aswani takes a full history: your complaints, past health,
+        lifestyle, sleep and stress. Please bring any recent reports and a list of the medicines you take.
+        You can see him in the clinic on Sama Road or consult online.
+    </p>
+    <ul class="guide-visit-facts">
+        <li>{{ icon('pin') }}<span>FF-9, Amar Complex, Sama Road, near Navrachana School Circle, Vadodara 390008. <a href="https://maps.google.com/?cid=3642976347106602163" target="_blank" rel="noopener">Directions</a></span></li>
+        <li>{{ icon('clock') }}<span>Monday to Saturday, 10 am to 1 pm and 5:30 to 8:30 pm. Sunday closed.</span></li>
+        <li>{{ icon('phone') }}<span><a href="tel:+919426338277">+91 94263 38277</a> or <a href="tel:+919313575730">+91 93135 75730</a></span></li>
+    </ul>
+    <p class="guide-visit-more"><a href="/homeopathy-sama-road-vadodara">Visiting the clinic near Sama Road</a></p>
+</section>
+
+{% if related_guides %}
+<nav class="guide-related" aria-labelledby="guide-related-title">
+    <h2 id="guide-related-title">Related guides</h2>
+    <div class="guide-grid">
+        {% for href, name in related_guides %}
+        <a href="{{ href }}" class="guide-link"><strong>{{ name }}</strong><span>Read the guide</span></a>
+        {% endfor %}
+    </div>
+    <p class="guide-visit-more"><a href="/services#guides">All health guides</a></p>
+</nav>
+{% endif %}
